@@ -23,9 +23,7 @@ Application layers:
   audit intake.
 - `app/Http/Controllers/Api/{ChatController,CspReportController}.php` serve the
   assistant and CSP reports.
-- `app/Services/{EmplowiseAssistant,AlibabaCloudClient}.php` hold the business
-  rules: intent scoring and grounded replies, plus the OpenAI-compatible Model
-  Studio client. The EmploStart engines live in the standalone product repo.
+- `app/Services/{EmplowiseAssistant,GroqClient,AlibabaCloudClient}.php` hold intent scoring, English/Urdu/Roman Urdu translation normalization, Groq Free Tier completion calls, and Model Studio fallback. The EmploStart engines live in the standalone product repo.
 - `app/Support/{CssBundles,ThemeBootstrap,helpers}.php` own the CSS bundles, the
   hashed inline theme script and `asset_v()`.
 - `app/Http/Middleware/{SecurityHeaders,ForcePublicUrl}.php` emit the security
@@ -37,14 +35,13 @@ Application layers:
 | --- | --- | --- |
 | Templating | Blade | `resources/views` |
 | CSS | Plain CSS with custom properties, no framework, no preprocessor | `public/css/tokens.css` |
-| Bundling | `php artisan emplowise:bundle-css` (PHP concatenate + minify) | `App\Support\CssBundles` |
-| JavaScript | Vanilla ES2017+, no build step, no npm dependency for the site | `public/js` |
-| Fonts | Self-hosted Montserrat 700/800 and Plus Jakarta Sans 400/500/600, latin subset only | `public/css/fonts.css`, `public/fonts` |
+| Bundling | `php artisan emplowise:bundle-css` (CSS) + `vite build` (`resources/js/motion.js` → `public/build/motion.js`) | `App\Support\CssBundles`, `vite.config.js` |
+| JavaScript | Vanilla ES2017+ (`public/js/*`) + self-hosted GSAP 3 (`gsap` + `ScrollTrigger`) for motion, splash, page loader, and prefetching | `public/js`, `resources/js/motion.js` |
+| Fonts | Self-hosted Outfit 600/700 and Plus Jakarta Sans 400/500/600, latin subset only | `public/css/fonts.css`, `public/fonts` |
 | Icons | Inline SVG component | `resources/views/components/icon.blade.php` |
 | Images | Committed PNG/WebP derivatives, `<picture>` with `srcset` | `public/img` |
 
-The site has **no** Node build step, no Tailwind, no React or Vue and no runtime
-npm dependency. Node is a test and tooling runtime only.
+The site compiles its GSAP motion bundle via Vite (`npm run build` → `public/build/motion.js`) while keeping CSS and core interactive scripts self-hosted in `public/` with zero external CDN origins, preserving strict CSP `'self'` and Vercel/static export compatibility.
 
 Client scripts, all loaded with `defer`:
 
@@ -56,18 +53,18 @@ Client scripts, all loaded with `defer`:
 | `chat.js` | every page | assistant panel and local knowledge base |
 | `home.js` | `/` | home-only enhancements |
 | `faq.js` | `/faq` | accordion |
-| `team.js` | `/what-we-are` | team tabs |
 | `audit.js` | `/free-hr-audit` | four-step wizard, drafts, inline validation |
+| `pricing.js` | `/why-emplowise` | interactive PKR 40,000–120,000 Custom Retainer slider |
 | `deck.js` | `/pitch-deck` only | slide navigation and counter |
+| `build/motion.js` | every page | Vite-bundled GSAP 3 + ScrollTrigger animations, loader and prefetching |
 
 ## 3. AI, forms and parity
 
 | Piece | Detail |
 | --- | --- |
-| Model provider | Alibaba Cloud Model Studio, OpenAI-compatible `/chat/completions` |
-| Primary and fallback models | `qwen-max`, then `kimi` (both configurable) |
-| Client | `App\Services\AlibabaCloudClient`, timeout 45 s, connect timeout 10 s |
-| No-key behaviour | deterministic local replies in `EmplowiseAssistant`, `source: fallback` |
+| Primary AI provider | Groq Free Tier (`console.groq.com`), OpenAI-compatible `/chat/completions` (`llama-3.3-70b-versatile`, fallback `llama-3.1-8b-instant`) |
+| Secondary fallback | `AlibabaCloudClient` (`qwen-max`, `kimi`), then deterministic local rules (`source: fallback`) |
+| Translation layer | English, Urdu (`\p{Arabic}`), and Roman Urdu HR term normalization inside `EmplowiseAssistant` & `chat.js` |
 | Booking form, Laravel | `POST /api/audit`, throttled 15/min, SQLite `audit_requests` |
 | Booking form, static | Web3Forms with a repository secret; keyless builds are inert |
 | Chat routing harness | `tools/parity/check-chat-routing.mjs`, needs a served export and headless Chromium |
@@ -91,10 +88,10 @@ travels with the page. The limitation is documented in `README.md` and in
 
 | Gate | Command | Count |
 | --- | --- | --- |
-| Feature suite | `php artisan test` | 50 tests, 821 assertions, including showcase routes, export assets and Office download checks |
-| SEO copy audit | `php artisan emplowise:seo-audit` | every public route: title 45 to 60 characters, description 135 to 155, unique keywords, primary keyword present in title, h1, intro and h2 |
-| Security headers | `php artisan test --filter=SecurityHeadersTest` | CSP mode, HSTS over HTTPS, nosniff, frame denial, permissions policy |
-| Static export | `php artisan test --filter=ExportStaticTest` | 15 pages plus redirects, subpath assets, CSP meta, no inline script or style |
+| Feature suite | `php artisan test` | **57 tests, 892 assertions**, covering routes, 301 redirects, export assets, Vercel config parity, and Office download checks |
+| SEO copy audit | `php artisan emplowise:seo-audit` | 13 public routes: title 45 to 60 characters, description 135 to 155, unique keywords, primary keyword in title, h1, intro and h2 |
+| Security headers | `php artisan test --filter=SecurityHeadersTest` | enforced CSP, HSTS over HTTPS, nosniff, frame denial, permissions policy |
+| Static export | `php artisan test --filter=ExportStaticTest` | 13 rendered routes + 7 redirect stubs, subpath assets, CSP meta, no inline script or style |
 | Chat routing | `node tools/parity/check-chat-routing.mjs` | served export plus headless Chromium |
 | JS syntax | `node --check` on every script | all files in `public/js` |
 | Bundle freshness | `emplowise:bundle-css` then `git diff --exit-code` | `site.css` |
@@ -122,7 +119,7 @@ justify the work.
 
 | Item | Current state | Trigger to upgrade |
 | --- | --- | --- |
-| Logos | PNG/WebP derivatives only | A vector master arrives; ship SVG plus a PNG fallback |
+| Logos | 11 outlined `.svg` vector masters + `.webp`/`.png` fallbacks shipped | Keep vector masters in sync with `DESIGN.md` |
 | Asset pipeline | Hand-rolled PHP minifier, no cache-busting manifest beyond `filemtime` | A second product surface or a designer who needs Sass |
 | Database | SQLite file, migrations only for `audit_requests` and `chat_messages` | Multiple writers, reporting queries, or a hosted MySQL/Postgres instance |
 | Admin UI | None; submissions are read from the database | More than a handful of audits a week |

@@ -6,8 +6,8 @@ browser or talks to a form service.
 
 | Piece | How it works on the live site |
 | --- | --- |
-| Fifteen public pages | Pre-rendered HTML committed to `gh-pages`; `/pitch-deck` ships `noindex` and stays out of the sitemap |
-| Chat assistant | Local 18-intent knowledge base in `public/js/chat.js` |
+| Thirteen rendered pages + 7 redirects | Pre-rendered HTML committed to `gh-pages` (`12` indexed sitemap URLs + `noindex` pitch deck + `7` redirect stubs) |
+| Chat assistant | Bilingual English/Urdu/Roman Urdu fallback matching `EmplowiseAssistant` in `public/js/chat.js` |
 | EmploStart | Linked from `/emplostart`; the app is a separate static repo |
 | Free HR Audit form | Posts to Web3Forms (free tier: 250 submissions/month) |
 | Security policy | CSP `<meta>` injected into every page by the exporter |

@@ -1,299 +1,173 @@
 # Emplowise pitch deck, 2026
 
-Eight slides, one question per slide, in the order a buyer or partner actually
-asks them. The deck is written for Office: one headline of nine words or fewer,
-three or four blocks whose answers stay under eighteen words so Arial or Calibri
-cannot reflow them into a fifth line. Every unresolved number is in the speaker
-notes, never on the slide.
+Seven crisp slides in the exact sequence buyers, partners, and advisors evaluate Emplowise: identity, one-line problem resolution with three concrete examples, verified benchmarks, EmploStart, Go-To-Market, differentiation, and direct contact.
 
-**Grounds.** Navy `#081B3E`, white `#FFFFFF`, mist `#F0F9F9` or `#F7F7F7`, deep
-teal `#0F766E`. Reverse lockup on navy and deep teal, primary lockup on white and
-mist.
+**Grounds.** Obsidian Charcoal `#0F1916`, Pure White `#FFFFFF`, Sage Mist `#EDF5F1`, Forest Emerald `#065F46`. Zero cobalt navy blue; reverse white lockups on charcoal and emerald, primary lockups on white and sage mist.
 
-**Counter.** `01 / 08` through `08 / 08`, bottom right, small print.
+**Counter.** `01 / 07` through `07 / 07`, bottom right.
 
 ---
 
-## Slide 01: Product intro
+## Slide 01: What is Emplowise?
 
-**Slide Goal.** In one screen, say what Emplowise is, who it serves and why it
-exists.
+**Slide Goal.** Define Emplowise cleanly in ten seconds: category, team scope, and fixed commercial model.
 
-**Approved Ground and Layout.** Navy `#081B3E` full bleed, reverse lockup top
-left, headline upper third, three WH blocks in a single row beneath, counter
-bottom right. Nothing else on the slide.
+**Approved Ground and Layout.** Obsidian Charcoal `#0F1916` full bleed, reverse lockup top left, four structured blocks.
 
 **On-Slide WH Content.**
 
-Headline: *Remote HR structure for growing Pakistani businesses*
+Headline: *What is Emplowise? Remote HR for SMEs*
 
-- **What.** A remote HR team that installs and then runs payroll, performance and
-  policy.
-- **Who.** Startups and SMEs in Pakistan, five to one hundred employees, with no
-  senior HR hire.
-- **Why.** Published prices, written scope, one named team, and a free four-stage
-  audit.
+- **What.** A remote HR department running Payroll, Performance Management, Policy & Documentation, and Recruitment.
+- **Who.** Pakistani startups and SMEs of 5 to 100 employees without senior HR leadership.
+- **Pricing.** Published monthly retainers: Starter PKR 40k (3 hires), Business PKR 75k, Custom 40k–120k.
+- **Ownership.** One dedicated HR representative accountable to founders and backed by specialist advisors.
 
 **Speaker Notes.**
 
-- Emplowise is a service, not software. The buyer keeps their systems and gains a
-  named HR owner.
-- The category is "remote HR services in Pakistan"; the differentiator is that
-  the price and the method are published.
-- Two audiences: B2B buyers on retainers, and early career candidates on
-  EmploStart for free.
-- Open with the buyer's situation, not the company history. The first sentence
-  should be about their payroll calendar.
+- Emplowise is an operating service, not standalone SaaS software.
+- Zero per-hire recruitment agency commissions inside included monthly quotas.
 
-**Evidence Status.** Category, delivery model and pricing are tier 5 confirmed
-business facts in `config/emplowise.php`; no external statistic is used.
+**Evidence Status.** Confirmed commercial model and package structure in `config/emplowise.php`.
 
 ---
 
-## Slide 02: Problem
+## Slide 02: What It Solves
 
-**Slide Goal.** Make the cost of informal HR concrete before presenting a
-service.
+**Slide Goal.** State the core value proposition in one crisp line backed by three concrete daily examples.
 
-**Approved Ground and Layout.** White `#FFFFFF`, primary lockup top left, four
-blocks in a two-by-two card grid, 1 px `#E4EAF1` borders, navy headline. No
-imagery.
+**Approved Ground and Layout.** Pure White `#FFFFFF`, one-line hero thesis over three alternating concrete examples.
 
 **On-Slide WH Content.**
 
-Headline: *Informal HR breaks at thirty staff*
+Headline: *One remote HR team replacing scattered admin overload*
 
-- **What fails.** Contracts, payroll inputs and leave live in memory or a
-  spreadsheet.
-- **Who feels it.** The founder becomes the HR helpdesk and the escalation
-  point.
-- **Where.** Pakistani startups and SMEs growing faster than their documentation.
-- **Why alternatives fail.** Agencies deliver reports, senior hires cost a
-  salary, and neither runs the process.
+- **One Line.** Emplowise replaces informal spreadsheets, agency fees, and HR firefighting with one accountable monthly retainer.
+- **01 Payroll.** Eliminates end-of-month salary errors, manual overtime recalculations, and lost leave records before payout.
+- **02 Recruitment.** Removes surprise per-hire agency bills by including 3–7 vetted monthly hires inside fixed tiers.
+- **03 Policy.** Turns verbal promises into enforceable handbooks, signed contracts, indexed dossiers, and documented PIP trails.
 
 **Speaker Notes.**
 
-- Ask the room which of the four failure modes they recognise. The answer tells
-  you which tier to quote.
-- A single payroll error or missed confirmation is usually the trigger event, not
-  headcount alone.
-- Avoid demographic framing. The buyer is defined by the situation, not by age or
-  city tier.
-- If asked for data: Emplowise has no published baseline yet, so cite the
-  structural argument rather than an invented percentage.
+- Ask founders which of the three friction points consumed the most hours last month.
+- Position all three together as one unified operational calendar.
 
-**Evidence Status.** Tier 5 internal belief, consistent with the buyer situations
-on the website. No market statistic is claimed.
+**Evidence Status.** Aligned with Emplowise four core pillars (`Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`).
 
 ---
 
-## Slide 03: Solution
+## Slide 03: Case Study
 
-**Slide Goal.** Show that the answer is a repeatable method with written outputs,
-not a personality.
+**Slide Goal.** Present honest published operational benchmarks alongside our 30-day stabilization framework.
 
-**Approved Ground and Layout.** Mist `#F0F9F9`, four-step horizontal strip with
-teal connectors, headline above, one-line output under each step, primary lockup
-top left.
+**Approved Ground and Layout.** Sage Mist `#EDF5F1`, three benchmark cards comparing output lift, cost spread, and 30-day execution.
 
 **On-Slide WH Content.**
 
-Headline: *One method, four stages, written outputs*
+Headline: *Case benchmarks and 30-day SME stabilization*
 
-- **What.** Assess, identify, improve and review the client's people operations.
-- **How.** Audit the gap, name owners, install the process, then review it
-  monthly.
-- **Why it wins.** Every stage ends in a document the client keeps and can run.
+- **+25% Output.** Consolidating 7+ disconnected HR sheets links to +25% output (Urban's Group AI-First study).
+- **50–70% Cost Spread.** Fixed remote PKR retainers capture 50–70% efficiency over full-time hires (BLS vs. PK ops).
+- **30-Day Setup.** Week 1 gap audit, Week 2 payroll & SOPs, Weeks 3–4 active hires & KPIs live.
+- **5-Day Charter.** Validate live responsiveness with an optional 5-day trial governed by a 1-page written charter.
 
 **Speaker Notes.**
 
-- Stage outputs: gap map, prioritised fix list, action plan with owners, running
-  processes, quarterly review pack.
-- The method is identical for a 12-person startup and an 80-person SME; only the
-  depth changes.
-- Say plainly what Emplowise does not do: no legal advice as a law firm, no
-  guaranteed compliance outcome, no board authority.
-- The review stage is what makes it a service rather than a project.
+- Clearly distinguish verified published industry benchmarks from private client engagements.
+- Every live client engagement starts with baseline metrics recorded in writing.
 
-**Evidence Status.** Method names and outputs are verbatim from
-`config('emplowise.methodology')`.
+**Evidence Status.** Urban's Group AI-First Operations benchmark, US BLS vs. Pakistan labor cost spread, and Emplowise standard 30-day turnaround schedule.
 
 ---
 
-## Slide 04: Business model
+## Slide 04: What's EmploStart?
 
-**Slide Goal.** Answer "how do you earn, who pays, and why do they stay" with the
-published numbers.
+**Slide Goal.** Explain what Emplowise is actively building for emerging talent and how it strengthens the ecosystem.
 
-**Approved Ground and Layout.** White `#FFFFFF`, native three-column tier table
-across the middle, headline above, one note line below, primary lockup top left.
+**Approved Ground and Layout.** Pure White `#FFFFFF`, product overview splitting shipped modules from zero-paywall mission.
 
 **On-Slide WH Content.**
 
-Headline: *Published retainers priced by headcount*
+Headline: *What is EmploStart? Free career readiness toolkit*
 
-- **How we earn.** Monthly retainers by headcount: 40,000, 75,000, or a custom
-  enterprise quote.
-- **What tiers include.** Fourteen services across payroll, performance and
-  policy, delivered remotely.
-- **Who pays, who enters free.** SMEs pay monthly; the audit and EmploStart are
-  free.
-- **Why clients retain.** The payroll calendar and the review cycle live with
-  Emplowise.
+- **The Product.** Six free, no-account career readiness modules actively built and maintained by Emplowise.
+- **Key Tools.** Free ATS Resume Analyzer, Career Pivot Planner, Market Assessment, Interview Prep, and Profile Builder.
+- **Zero Cost.** Funded entirely by B2B HR retainers—zero ads, paywalls, candidate fees, or tracking cookies.
+- **Strategic Tie.** Prepares stronger applicants across Pakistan while enriching Emplowise active recruitment pipelines.
 
 **Speaker Notes.**
 
-- Starter: up to 20 employees, PKR 40,000 per month. Business: up to 50, PKR
-  75,000 per month. Enterprise: 50+, custom and scoped after the audit.
-- Package-by-package inclusions are still [To Verify: exact inclusions and limits
-  per tier, confirmed in writing after the Free HR Audit].
-- Recruitment fee treatment, payroll tax scope and legal qualifications are also
-  confirmed in writing after the audit. Say so before a buyer asks.
-- Retention comes from cadence: payroll and review dates sit in Emplowise's
-  calendar, not the founder's.
+- Show graduates and universities that career preparation tools stay permanently public and free.
+- EmploStart reinforces Emplowise employer trust without diluting B2B focus.
 
-**Evidence Status.** Prices and capacities are tier 5 confirmed business facts.
-Inclusions are open, tracked as ledger items 1 to 3.
+**Evidence Status.** Live shipped toolkit linked via `/emplostart` (`https://diocese-trees.github.io/EmploStart/`).
 
 ---
 
-## Slide 05: Market opportunity
+## Slide 05: GTM
 
-**Slide Goal.** Define the wedge qualitatively, without borrowing a market size
-the business has not sourced.
+**Slide Goal.** Clarify how SMEs discover Emplowise, evaluate ROI on-site, and convert cleanly into retainers.
 
-**Approved Ground and Layout.** Navy `#081B3E`, reverse lockup, three stepped
-wedge cards rising left to right, headline upper left. No chart axes, no bubble
-graphic.
+**Approved Ground and Layout.** Obsidian Charcoal `#0F1916`, top 3-stage funnel (`Cost Calculation` -> `Case Studies & Call` -> `5-Day Trial & Retainer`) over 4 GTM blocks.
 
 **On-Slide WH Content.**
 
-Headline: *A clear wedge between DIY and enterprise*
+Headline: *Go-To-Market: Cost calculation to retained partnership*
 
-- **Who.** Pakistani SMEs of five to one hundred staff with no HR owner.
-- **Where.** Karachi, Lahore and Islamabad, where hiring outpaces documentation.
-- **Why now.** Labour expectations, payroll scrutiny and founder bandwidth are
-  all tightening.
-- **What wedge.** Take the 10-to-50 band agencies ignore and a single hire cannot
-  serve.
+- **Beachhead.** Fast-growing SMEs (10–50 staff) across Karachi, Lahore, and Islamabad outgrowing ad-hoc tracking.
+- **Entry Funnel.** Visitors run the live PKR Cost Calculator on Services to inspect tailored monthly savings.
+- **Proof Close.** Case benchmarks route founders directly to discovery calls with Karachi operations leadership.
+- **Trial & Expansion.** Optional 5-day written trial reduces commitment friction before Starter, Business, or AI ERP upgrades.
 
 **Speaker Notes.**
 
-- TAM, SAM and SOM are not on the slide on purpose. [To Verify: a bottom-up
-  estimate for remote HR spend in Pakistan, built from SME counts, target
-  headcount bands and a defensible price, with each source dated].
-- If a number is quoted verbally, label it as a working assumption and give the
-  arithmetic.
-- The wedge is a service band, not a technology claim. The AI division is
-  pre-launch and is not the entry product.
-- Expansion outside Pakistan is planned, not modelled.
+- The Free HR Audit remains available as a standalone diagnostic rather than gating primary sales conversion.
+- Every conversion path shows real PKR numbers before a founder books a call.
 
-**Evidence Status.** Tier 5 positioning plus tier 6 hypothesis. No sourced market
-size exists yet; ledger item 10.
+**Evidence Status.** Live conversion flow deployed across `/` and `/what-we-do` in commit `42a5d2b`.
 
 ---
 
-## Slide 06: Go-to-market
+## Slide 06: What Emplowise Does Different
 
-**Slide Goal.** Explain the entry point, the channels and the conversion path
-from free audit to retainer.
+**Slide Goal.** Separate Emplowise cleanly from single internal HR hires, recruiting agencies, and advisory consultancies.
 
-**Approved Ground and Layout.** Off-white `#F7F7F7`, three-stage flow with
-arrows (audit, gap map, retainer), headline above, primary lockup top left.
+**Approved Ground and Layout.** Sage Mist `#EDF5F1`, four stepped differentiators in corporate prose.
 
 **On-Slide WH Content.**
 
-Headline: *Audit first, then EmploStart, then retainers*
+Headline: *What Emplowise does differently from traditional HR*
 
-- **Who is the beachhead.** Founders introduced through the free HR audit, met by
-  one named lead.
-- **Where we reach them.** The website, LinkedIn, referral partners and the audit
-  form.
-- **How it converts.** The audit produces a gap map; the map names the retainer.
-- **When phases scale.** Phase one is Pakistan; expansion follows proven
-  retention.
+- **Fixed Pricing + Quotas.** Non-negotiable PKR 40k/75k rates include 3–7 monthly recruitments upfront without agency commissions.
+- **Execution, Not Decks.** We run payroll cycles, interviews, SOPs, and KPI reviews directly rather than selling static reports.
+- **Lean AI ERPs.** Practical workflow automation synced directly to human specialists without bloated enterprise license fees.
+- **Zero Data Collection.** Strict public web privacy (Emplowise does not collect data.) plus indexed client-owned files.
 
 **Speaker Notes.**
 
-- The audit is the only verified contact channel in this build. Direct phone and
-  inbox details are [To Verify, confirmed in writing after the audit].
-- EmploStart is a public good and a demonstration of method, not a lead capture
-  device. It asks for no account.
-- Channel priorities today: organic search on the nine Phase I pages, LinkedIn,
-  and warm referrals. Paid acquisition is untested.
-- Conversion is measured as audits completed per month and retainers signed per
-  quarter.
+- Contrast against the three common buyer alternatives: an overloaded generalist hire, commission recruiters, or slide consultancies.
 
-**Evidence Status.** Channel list and audit flow are tier 5 operational facts.
-Conversion rates are not measured yet, so none are shown.
+**Evidence Status.** Grounded in Emplowise published tier rules, AI ERP roadmap, and site-wide data policy.
 
 ---
 
-## Slide 07: Traction
+## Slide 07: Contact
 
-**Slide Goal.** Separate what is shipped from what is claimed, and show where
-each kind of result is tracked.
+**Slide Goal.** Give founders and partners immediate, unambiguous steps to schedule a call or inspect live tools.
 
-**Approved Ground and Layout.** White `#FFFFFF`, two-zone layout: left column
-"shipped", right column "tracked", a thin teal rule between. Primary lockup top
-left.
+**Approved Ground and Layout.** Forest Emerald `#065F46` full bleed, reverse lockup top left, four direct action blocks.
 
 **On-Slide WH Content.**
 
-Headline: *Shipped platform, not promised platform*
+Headline: *Direct contact: schedule your discovery call*
 
-- **What is shipped.** Fifteen pages, three live career tools inside a
-  six-module EmploStart plan, an audit wizard and a grounded assistant.
-- **Who engaged.** No named client study yet; the proof is the shipped
-  repository.
-- **Where tracked.** Outputs in the repository, effects in client words, outcomes
-  only with baselines.
+- **Operations Base.** Karachi HQ delivering remote HR operations across Pakistan (Mon–Fri, 9:00–18:00 PKT).
+- **Direct Inbox.** Email hello@emplowise.com directly with headcount and monthly hiring needs for same-day routing.
+- **Book Online.** Visit /contact to schedule a focused discovery call or review our 1-page engagement rules.
+- **Live Tools.** Run our cost calculator, review pricing, or explore EmploStart at /emplostart.
 
 **Speaker Notes.**
 
-- Outputs today: 50 tests and 821 assertions, a six-module standalone product
-  repo, and a static export on every push to `main`.
-- [To Verify: audits completed per month, retainers signed, and any client willing
-  to be named with numbers.]
-- Do not present the 2,000+ employee figure in a co-founder bio as company
-  traction. [To Verify: permission and framing.]
-- The honest line: the platform is real, the client proof is not collected yet.
+- Confirm exact monthly deliverables and jurisdiction terms in writing prior to starting a 5-day trial or monthly retainer.
 
-**Evidence Status.** Repository counts are tier 1 behavioural evidence about the
-build, not about the market. Client results are absent by design.
-
----
-
-## Slide 08: Roadmap
-
-**Slide Goal.** Close on what ships next, how it ties to revenue, and who owns
-execution.
-
-**Approved Ground and Layout.** Deep teal `#0F766E`, reverse lockup top left,
-three-column Phase I / II / III timeline, headline above, white type only.
-
-**On-Slide WH Content.**
-
-Headline: *From toolkit to retained client work*
-
-- **What ships next.** Showcase pages, downloadable documents and a vector brand
-  system.
-- **When phases land.** Phase II adds the Office suite and public proof; timing
-  stays internal.
-- **How product ties to revenue.** EmploStart feeds the audit; the audit feeds
-  the retainer.
-- **Who owns execution.** Founders own commercial and brand; engineering owns the
-  platform.
-
-**Speaker Notes.**
-
-- Phase I: live site, audit, EmploStart, brand system. Phase II: showcase pages,
-  editable documents, vector logo, collected client proof. Phase III: AI
-  automation division, still pre-launch.
-- [To Verify: dates for each phase, and the AI division launch window.]
-- The ask, if there is one, belongs on this slide and not earlier. State it in
-  one sentence and stop talking.
-- Close by returning to the audit: one free intake, one named lead, one gap map.
-
-**Evidence Status.** Phase contents reflect the current repository and the
-documented upgrade ledger. Dates are internal and unconfirmed.
+**Evidence Status.** Active channels verified across `/contact` and `config/emplowise.php`.

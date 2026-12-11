@@ -13,12 +13,12 @@ site keeps the search-facing copy. Every service, price and name below comes fro
 | | |
 | --- | --- |
 | Category | HR outsourcing and managed HR services |
-| Delivery | Fully remote, supported by specialist consultants |
-| Market | Pakistan, remote team |
+| Delivery | Fully remote, supported by specialist consultants and affordable Custom AI ERPs |
+| Market | Karachi, Pakistan (remote nationwide delivery; zero street address published) |
 | Clients | Startups and SMEs, 5 to 100 employees |
-| Free entry point | The Free HR Audit, a four-step intake reviewed by a named lead |
-| Published retainers | PKR 40,000, PKR 75,000, and a custom tier above 50 employees |
-| Second audience | Career pivoters and early career candidates, through EmploStart, free |
+| Free entry point | 1 Meeting + Free HR Audit (option for scoped 5-Day Trial ending cleanly on Day 5) |
+| Published retainers | Starter PKR 40,000 (3 recruitments), Business PKR 75,000 (5–7 recruitments), Custom Slider PKR 40,000–120,000 |
+| Second audience | Career pivoters and candidates, through EmploStart + practitioner training tracks, free |
 | Contact | hello@emplowise.com |
 
 The one-sentence version: Emplowise installs and then runs the HR structure a
@@ -103,40 +103,25 @@ document the client keeps.
 | 03 Improve | Install the fix: policies, SOPs, payroll calendar, onboarding flow, manager coaching, reporting | Running processes, not recommendations |
 | 04 Review | Check what held: monthly reporting, quarterly assessment, a standing list of open risks | A review pack for leadership every cycle |
 
-## 06 Core service pillars
+## 06 Core service pillars & Custom AI ERPs
 
-Fourteen confirmed services sit across three pillars. The automation layer
-described on the website is packaging and roadmap, not a sold software product.
+Fourteen plain-language services sit across three pillars, backed by affordable Custom AI ERPs (`/what-we-are-building`) built to replace expensive enterprise licences and fragile spreadsheets without replacing human accountability.
 
-**Pillar 01, Payroll.** Salary inputs, leave, attendance, records and onboarding
-run on one calendar instead of five spreadsheets.
-Services: Payroll; Leave and attendance management; Employee onboarding; HR
-documentation and employee records.
+**Pillar 01, Hiring, Onboarding & Daily Basics.** Payroll run prep, leave and attendance tracking, day-one employee onboarding, and clean staff records on one calendar.
 
-**Pillar 02, Performance Management.** Review cycles, manager support and
-conflict handling that produce decisions rather than another form.
-Services: Performance support; Employee relations and conflict support;
-Organisational assessments; Monthly HR reporting.
+**Pillar 02, Team Performance & Difficult Staff.** Performance reviews and role fit, fair warning and conflict steps, company health checks, and monthly leadership reports.
 
-**Pillar 03, Policy Making.** Policies and SOPs written for how the team actually
-works, drafted in days and reviewed on a schedule.
-Services: HR policies and SOPs; Legal and compliance support; Ongoing HR
-consultation; Complete recruitment.
+**Pillar 03, Written Rules, Hiring & Compliance.** Clear company policies and SOPs, local labour rule checks, direct founder HR advice, end-to-end staff recruitment, specialist consultant input, and a dedicated HR lead.
 
-**Executive HR partnership.** Two further capabilities sit across all three
-pillars: specialist HR consultant support on defined people problems, and a
-dedicated HR representative with direct access to the client's CEO or founder.
+## 07 Engagement models, pricing and the 5-day entry flow
 
-## 07 Engagement models, pricing and the Free HR Audit
+Three clear retainers priced with transparent hiring quotas. Every engagement begins with one meeting and a free diagnostic audit, with an optional scoped 5-day trial governed by a 1-page charter that stops cleanly on Day 5.
 
-Three retainers, priced by headcount, billed monthly. Prices are confirmed;
-inclusions per tier are confirmed in writing after the audit.
-
-| Tier | Capacity | Price | Best for |
+| Tier | Capacity & Hiring | Price | Best for |
 | --- | --- | --- | --- |
-| Starter | Up to 20 employees | PKR 40,000 per month | Startups up to 20 staff without a dedicated HR hire |
-| Business | Up to 50 employees | PKR 75,000 per month | SMEs up to 50 staff running payroll and performance cycles |
-| Enterprise | 50+ employees | Custom, scoped monthly | Organisations above 50 staff with layered management |
+| Starter (Non-negotiable) | Up to 20 employees · **3 recruitments included** | PKR 40,000 per month | Early startups hiring and setting clean payroll and records |
+| Business (Non-negotiable) | Up to 50 employees · **5–7 recruitments included** | PKR 75,000 per month | Growing SMEs scaling hiring, SOPs and performance reviews |
+| Custom Retainer | Tailored workload · **3 to 10+ recruitments** & Custom AI ERP workflows | PKR 40,000 – 120,000 interactive slider | Growing firms needing custom hiring volume or AI ERP workflows |
 
 Pricing notes, verbatim from the site:
 
@@ -155,25 +140,18 @@ lead reviews it, prepares a gap map and confirms the window. It is the only
 verified contact channel in this build; direct phone and inbox details are
 confirmed in writing after the audit.
 
-## 08 Leadership and accountability
+## 08 Leadership squad & accountability
 
-Three people own strategy, marketing and people operations. They answer directly.
+Structured as a focused four-jersey starting lineup on `/what-we-are#team`:
 
-| Name | Role | Focus |
-| --- | --- | --- |
-| Muhammad Ali | Advisor | Vision, governance and operational growth |
-| Abdul Hadi | Co-Founder | Content Strategist and Strategic Marketer |
-| Samarah Nabil | Co-Founder | Senior HR Business Manager and Analyst |
+| Squad # | Name | Role | Position / Focus |
+| --- | --- | --- | --- |
+| `#10` | Abdul Hadi | Founder | Strategic Marketer & Project Lead |
+| `#07` | Muhammad Farooq | Co-Founder | Managing Director & Drafting |
+| `#08` | Umama Jamal | Co-Founder | Managing Director & Research |
+| `#01` | Muhammad Ali | Coach & Advisor | Brand Manager & Product Designer |
 
-Samarah Nabil brings 9+ years in strategic HR, talent acquisition and performance
-management, having engaged and supported 2,000+ employees, and leads Emplowise's
-core people operations, analytics and organisational frameworks. Abdul Hadi
-works across brand narrative, growth strategy and partnerships, alongside
-founding roles at Emplowise and The Creative Nexus. Muhammad Ali advises on
-long-term vision and governance.
-
-Portraits on the website are placeholders until the official shoot; the profiles
-themselves are confirmed.
+Abdul Hadi leads overall strategy, marketing, and execution. Muhammad Farooq co-leads management, policy drafting, and employment contract compliance. Umama Jamal co-leads management, workplace research, assessments, and team wellbeing. Muhammad Ali coaches leadership on brand coherence, product design, and governance across Emplowise and EmploStart. Official matchday portraits follow after the studio shoot.
 
 ## 09 Measurement philosophy
 

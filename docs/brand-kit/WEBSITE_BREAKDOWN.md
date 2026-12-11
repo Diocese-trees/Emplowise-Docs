@@ -8,40 +8,30 @@ describes the mechanism, not new marketing text.
 
 ## 1. Sitemap and SEO route matrix
 
-Fifteen public routes. Eleven shipped in Phase I; the four showcase routes are
-added in this release and are marked **new**. Every route renders through
-`App\Http\Controllers\SiteController` and is pre-rendered by
-`emplowise:export-static`.
+Thirteen rendered routes: twelve public routes indexed in `sitemap.xml` plus the `noindex` pitch deck, and seven legacy `301` redirect routes (`/company-profile` → `/what-we-are`, `/portfolio` → `/what-we-do`, plus five earlier Phase I aliases). Primary sidebar navigation stays uncluttered with four core links (`Home`, `Services`, `Pricing`, `Team`) plus one primary CTA (`Free HR Audit`). Every route renders through `App\Http\Controllers\SiteController` and is pre-rendered by `emplowise:export-static`.
 
 | URI | View | Controller method | Buyer situation | SEO role | Primary CTA |
 | --- | --- | --- | --- | --- | --- |
 | `/` | `pages/home` | `home` | Founder or SME owner who has outgrown informal HR | Brand head term: remote HR services in Pakistan | Free HR audit |
-| `/what-we-are` | `pages/what-we-are` | `whatWeAre` | Buyer checking legitimacy, mission and who is accountable | Trust and entity page: HR outsourcing company in Pakistan | Meet the team, book audit |
-| `/what-we-do` | `pages/what-we-do` | `whatWeDo` | Buyer comparing service scope and depth | Service catalogue: HR operations outsourcing | Book audit |
-| `/why-emplowise` | `pages/why-emplowise` | `whyEmplowise` | Buyer comparing price and scope with an agency or a hire | Commercial decision page: why Emplowise, published pricing | Book audit |
-| `/what-we-are-building` | `pages/what-we-are-building` | `whatWeAreBuilding` | Buyer or partner testing whether the AI claims are real | Category page: AI automation for HR, pre-launch | Contact, book audit |
-| `/emplostart` | `pages/emplostart` | `emploStart` | Career pivoter or early career candidate, free entry point | Tool page: six modules, three live tools, free ATS resume checker | Use a tool |
+| `/what-we-are` | `pages/what-we-are` | `whatWeAre` | Buyer checking legitimacy, mission and the 4-jersey squad (`#10/#07/#08/#01`) | Trust and entity page: HR outsourcing company in Pakistan | Meet the team, book audit |
+| `/what-we-do` | `pages/what-we-do` | `whatWeDo` | Buyer reviewing 14 plain-language HR services and 4-stage flow | Service catalogue: HR operations outsourcing | Book audit |
+| `/why-emplowise` | `pages/why-emplowise` | `whyEmplowise` | Buyer comparing Starter (40k, 3 hires), Business (75k, 5–7 hires), and Custom Slider (40k–120k) | Commercial decision page: why Emplowise, published pricing | Book audit |
+| `/what-we-are-building` | `pages/what-we-are-building` | `whatWeAreBuilding` | Buyer evaluating affordable Custom AI ERPs for SMEs | Category page: affordable custom AI ERPs for SMEs | Contact, book audit |
+| `/emplostart` | `pages/emplostart` | `emploStart` | Career pivoter or early career candidate, free entry point | Tool page: six modules, career readiness & fair-jobs pledge | Launch EmploStart |
 | `/faq` | `pages/faq` | `faq` | Buyer with a specific objection before a call | Long-tail question coverage, FAQPage schema | Book audit |
 | `/contact` | `pages/contact` | `contact` | Buyer ready to talk, or a candidate with a question | Contact entity page | Email, free audit |
 | `/free-hr-audit` | `pages/audit` | `audit` | Buyer willing to share headcount and pain points | Conversion page: free HR audit in Pakistan | Submit the wizard |
-| `/terms` | `pages/legal` | `terms` | Any visitor checking terms before an engagement | Legal boilerplate, low crawl priority | Read the terms |
-| `/privacy` | `pages/legal` | `privacy` | Any visitor checking data handling and consent | Legal boilerplate, low crawl priority | Read the policy |
-| `/company-profile` | `pages/company-profile` | `companyProfile` | Buyer who needs a document to circulate internally | **new** Editorial entity page, DOCX download | Download profile, book audit |
-| `/portfolio` | `pages/portfolio` | `portfolio` | Buyer who wants evidence of shipped work | **new** Proof page, repo-evidenced artifacts | Download portfolio, book audit |
-| `/pitch-deck` | `pages/pitch-deck` | `pitchDeck` | Partner or investor reviewing the business model | **new** Presentation surface, `noindex, follow` by default | Play the deck, download PPTX |
-| `/docs` | `pages/docs` | `docs` | Buyer or partner gathering brand and company documents | **new** Documentation hub: one index, live editions, editable downloads | Download a document, book audit |
+| `/terms` | `pages/legal` | `terms` | Any visitor checking terms before an engagement | Legal terms, low crawl priority | Read the terms |
+| `/privacy` | `pages/legal` | `privacy` | Any visitor checking data handling and zero passive tracking | Privacy policy, low crawl priority | Read the policy |
+| `/pitch-deck` | `pages/pitch-deck` | `pitchDeck` | Partner or investor reviewing the business model | Presentation surface, `noindex, follow` by default | Play the deck, download PPTX |
+| `/docs` | `pages/docs` | `docs` | Buyer or partner gathering brand and company documents | Documentation hub: editable DOCX/PPTX & technical notes | Download a document, book audit |
 
-The four showcase routes are deliberately non-cannibalising: their primary
-keywords are `Emplowise company profile`, `Emplowise portfolio`,
-`Emplowise pitch deck` and `Emplowise documentation`, none of which overlap the
-nine Phase I targets above.
-The SEO audit asserts uniqueness across titles, descriptions, primary and
-secondary keywords.
+The SEO audit (`emplowise:seo-audit`) asserts uniqueness across titles, descriptions, primary and secondary keywords for all 13 routes.
 
 ### Legacy URLs
 
 A static host cannot issue a 301, so each legacy URL becomes a tiny redirect
-document written by the exporter. All five keep a `noindex, follow` robots meta
+document written by the exporter. All seven keep a `noindex, follow` robots meta
 and a canonical pointing at the destination.
 
 | Legacy URI | Destination | Laravel | Static export |
@@ -51,6 +41,8 @@ and a canonical pointing at the destination.
 | `/student-hub` | `/emplostart` | 301 | `student-hub/index.html` meta refresh |
 | `/ai-automation` | `/what-we-are-building` | 301 | `ai-automation/index.html` meta refresh |
 | `/team` | `/what-we-are#team` | 301 | `team/index.html` meta refresh |
+| `/company-profile` | `/what-we-are` | 301 | `company-profile/index.html` meta refresh |
+| `/portfolio` | `/what-we-do` | 301 | `portfolio/index.html` meta refresh |
 
 ### 404
 
@@ -124,18 +116,9 @@ The product repo (`EmploStart`) owns the six engines, its engine tests, and its
 static Pages workflow. The main site only links out, so the marketing build stays
 small and both products can ship independently.
 
-### 3.3 Assistant (`public/js/chat.js`)
+### 3.3 Assistant (`public/js/chat.js`) & Groq Translation Layer
 
-Eighteen intents scored by phrase weight, with a follow-up prior, near-tie
-clarification, suggestion chips and links limited to known routes. The server
-half is `App\Services\EmplowiseAssistant`; when `ALIBABA_CLOUD_API_KEY` is set it
-upgrades to Model Studio (`qwen-max`, then `kimi`), and otherwise answers from
-the same config-derived rules and reports `model: local-rules`.
-
-`window.EmplowiseChat` exposes `intent()` and `reply()` as soon as the file
-evaluates, so the routing harness can test pure functions; DOM wiring is
-deferred to the first interaction, focus, pointer entry or idle callback. That
-keeps the widget off the critical path without changing its behaviour.
+Compact `38px` pill launcher backed by deterministic intent scoring, bilingual English/Urdu/Roman Urdu input normalization (`translateInput`), and local rules aligned verbatim with `App\Services\EmplowiseAssistant`. When `GROQ_API_KEY` is configured on the PHP host, the server calls Groq Free Tier (`llama-3.3-70b-versatile` primary, `llama-3.1-8b-instant` fallback via `App\Services\GroqClient`) and falls back to `AlibabaCloudClient` or deterministic rules (`source: fallback`) when offline or on static GitHub Pages / Vercel hosts.
 
 ## 4. Assets, bundles and subpath hosting
 
