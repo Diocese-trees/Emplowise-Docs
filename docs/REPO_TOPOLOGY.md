@@ -6,9 +6,9 @@ repo authors, and the product repo ships EmploStart.
 
 | Repo | Role | Publishes |
 | --- | --- | --- |
-| `Emplowise-Website-Phase-I` (main) | B2B conversion site, the `/emplostart` launcher, the showcase pages and the `/docs` hub | `gh-pages` → GitHub Pages |
-| `Emplowise-Docs` (staged in `_staging/Emplowise-Docs/`) | Single source of truth for `.md`, canonical `brand-tokens/`, DOCX/PPTX generators, built `exports/`, internal reports and their builder, sync scripts | internal |
-| `EmploStart` (staged in `_staging/EmploStart/`) | Standalone, permanently free career utility with a deterministic Non-AI default and opt-in AI | its own GitHub Pages site |
+| `Emplowise-Website-Phase-I` (main) | B2B conversion site (`https://emplowise.vercel.app/`), `/emplostart` launcher, 18 live routes and `/docs` hub | `vercel-static` (Vercel) + `gh-pages` |
+| `Emplowise-Docs` | Single source of truth for `.md`, `docs/bot/`, canonical `brand-tokens/`, DOCX/PPTX/PDF generators, `exports/`, and `documents/` | GitHub repository (`Diocese-trees/Emplowise-Docs`) |
+| `EmploStart` | Standalone, permanently free local-first career PWA (`https://emplostart.vercel.app/`) | Vercel production + GitHub repository |
 | `Emplowise-repo-qodar-ai-work-in-progress` | Private 1:1 mirror of the main site: every branch, tag and `gh-pages` | nothing (publisher disabled) |
 
 The main site consumes the Docs repo outputs: `brand-tokens/tokens.css` lands

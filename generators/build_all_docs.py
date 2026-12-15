@@ -22,16 +22,16 @@ from pathlib import Path
 import pymupdf
 from docx import Document as DocxReader
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = ROOT / "docs"
 BRAND_DIR = DOCS_DIR / "brand-kit"
-DOWNLOADS = ROOT / "public" / "downloads"
+DOWNLOADS = ROOT / "exports"
 OUT_DOCS = ROOT / "documents"
 OUT_DOCX = OUT_DOCS / "docx"
 OUT_PDF = OUT_DOCS / "pdf"
 OUT_PPTX = OUT_DOCS / "pptx"
 
-_spec = importlib.util.spec_from_file_location("build_docx", ROOT / "tools" / "brand-kit" / "build-docx.py")
+_spec = importlib.util.spec_from_file_location("build_docx", ROOT / "generators" / "build_docx.py")
 build_docx = importlib.util.module_from_spec(_spec)
 assert _spec and _spec.loader
 _spec.loader.exec_module(build_docx)
@@ -42,6 +42,7 @@ EXTRA_BRAND_DOCS = [
 
 STRATEGIC_DOCS = [
     ("AUDIT_AND_STRATEGIC_PLAN.md", "Emplowise-UX-Security-Audit-Plan", "UX, UI & Security Audit Plan", "Comprehensive technical and security audit blueprint"),
+    ("CONTENT_PILLARS_AND_STRATEGY_BREAKDOWN.md", "Emplowise-Content-Pillars-And-Strategy", "Content Pillars & Strategy 2026", "B2B 4-pillar service matrix and EmploStart product content architecture"),
     ("BOT_ANALYSIS_AND_SLM_PLAN.md", "Emplowise-Bot-SLM-Architecture", "EmploBot SLM Architecture Plan", "Query-first processor, 72-node Dice KB, and QA roadmap"),
     ("GROQ_ASSISTANT_PLAN.md", "Emplowise-Groq-Assistant-Plan", "Groq AI Assistant Architecture", "Free-tier LLM + English/Roman Urdu translation design"),
     ("PLAYBOOK_ANALYSIS_AND_UPGRADE.md", "Emplowise-Playbook-Upgrade-Guide", "Playbook Copy & Pillar Upgrade", "Layman corporate copy alignment across Emplowise pages"),
@@ -434,7 +435,7 @@ def main() -> int:
         stem = pdf_path.stem
         docx_rel = f"docx/{stem}.docx"
         pdf_rel = f"pdf/{stem}.pdf"
-        docx_link = f"[{stem}.docx]({docx_rel})" if (OUT_DOCX / f"{stem}.docx").is_file() else "—"
+        docx_link = f"[{stem}.docx]({docx_rel})" if (OUT_DOCX / f"{stem}.docx").is_file() else "-"
         readme_lines.append(f"| {stem} | {docx_link} | [{stem}.pdf]({pdf_rel}) |")
     if (OUT_PPTX / "Emplowise-Pitch-Deck-2026.pptx").is_file():
         readme_lines.extend([

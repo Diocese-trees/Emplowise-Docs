@@ -34,24 +34,24 @@ OUTPUT = "Emplowise-Pitch-Deck-2026.pptx"
 LOGO_PRIMARY = ROOT / "brand-tokens" / "assets" / "logo-primary-375.png"
 LOGO_REVERSE = ROOT / "brand-tokens" / "assets" / "logo-reverse-375.png"
 
-NAVY = RGBColor(0x08, 0x1B, 0x3E)
-TEAL = RGBColor(0x0D, 0x94, 0x88)
-DEEP_TEAL = RGBColor(0x0F, 0x76, 0x6E)
-AQUA = RGBColor(0x5E, 0xEA, 0xD4)
-ICE = RGBColor(0xF0, 0xF9, 0xF9)
-OFF_WHITE = RGBColor(0xF7, 0xF7, 0xF7)
-SLATE = RGBColor(0x1E, 0x29, 0x3B)
+NAVY = RGBColor(0x0F, 0x19, 0x16)
+TEAL = RGBColor(0x04, 0x78, 0x57)
+DEEP_TEAL = RGBColor(0x06, 0x5F, 0x46)
+AQUA = RGBColor(0xED, 0xF5, 0xF1)
+ICE = RGBColor(0xED, 0xF5, 0xF1)
+OFF_WHITE = RGBColor(0xFA, 0xFA, 0xF8)
+SLATE = RGBColor(0x1B, 0x22, 0x20)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-GREY = RGBColor(0x54, 0x63, 0x7A)
+GREY = RGBColor(0x4C, 0x57, 0x53)
 
-BORDER_LIGHT = "E4EAF1"
-BORDER_NAVY = "2A4064"
-BORDER_TEAL = "2F948A"
-NAVY_HEX = "081B3E"
-ICE_HEX = "F0F9F9"
-TEAL_HEX = "0D9488"
+BORDER_LIGHT = "DFE4E1"
+BORDER_NAVY = "223B32"
+BORDER_TEAL = "1B7A5D"
+NAVY_HEX = "0F1916"
+ICE_HEX = "EDF5F1"
+TEAL_HEX = "065F46"
 
-DISPLAY = "Montserrat"
+DISPLAY = "Outfit"
 BODY = "Plus Jakarta Sans"
 
 SLIDE_W, SLIDE_H = 13.333, 7.5
@@ -83,8 +83,8 @@ THEMES = {
     },
 }
 
-# Ground per slide, in order. Matches PITCH_DECK.md's approved layouts.
-GROUNDS = ["navy", "white", "mist", "white", "navy", "offwhite", "white", "deepteal"]
+# Ground per slide, in order (7-slide upgraded deck).
+GROUNDS = ["navy", "white", "mist", "white", "navy", "mist", "deepteal"]
 
 
 # --------------------------------------------------------------------------- #
@@ -275,7 +275,7 @@ def headline(slide, text, theme, *, size=34):
 def counter(slide, index, theme):
     frame = box(slide, SLIDE_W - MARGIN_X - 1.4, COUNTER_TOP, 1.4, 0.3,
                 anchor=MSO_ANCHOR.MIDDLE)
-    para(frame, f"{index:02d} / 08", size=10, color=theme["counter"], font=BODY,
+    para(frame, f"{index:02d} / 07", size=10, color=theme["counter"], font=BODY,
          align=PP_ALIGN.RIGHT, first=True, spacing=60)
 
 
@@ -296,14 +296,34 @@ def slide_intro(slide, spec, theme):
         para(cell, body, size=15, color=theme["body"], font=BODY, line=1.25)
 
 
-def slide_problem(slide, spec, theme):
+def slide_solve(slide, spec, theme):
+    one_label, one_body = spec["blocks"][0]
+    panel(slide, MARGIN_X, 2.35, CONTENT_W, 0.88, fill=ICE_HEX, line=BORDER_TEAL)
+    thesis = box(slide, MARGIN_X + 0.28, 2.42, CONTENT_W - 0.56, 0.72, anchor=MSO_ANCHOR.MIDDLE)
+    para(thesis, f"{one_label}: {one_body}", size=13.5, color=NAVY, font=DISPLAY, bold=True, first=True)
+
+    examples = spec["blocks"][1:4]
+    width = (CONTENT_W - 0.6) / 3
+    for index, (label, body) in enumerate(examples):
+        left = MARGIN_X + index * (width + 0.3)
+        fill = "FFFFFF" if index % 2 == 0 else ICE_HEX
+        panel(slide, left, 3.5, width, 2.55, fill=fill, line=BORDER_LIGHT)
+        rule(slide, left + 0.25, 3.78, width * 0.3, TEAL_HEX, thickness=2.5)
+        cell = box(slide, left + 0.25, 3.98, width - 0.5, 1.85)
+        para(cell, label, size=11, color=theme["label"], font=DISPLAY, bold=True,
+             first=True, spacing=40, after=6)
+        para(cell, body, size=12.5, color=theme["body"], font=BODY, line=1.24)
+
+
+def slide_case_study(slide, spec, theme):
     rows = [(0, 0), (0, 1), (1, 0), (1, 1)]
     width = (CONTENT_W - 0.3) / 2
-    height = 1.55
-    for (row, column), (label, body) in zip(rows, spec["blocks"]):
+    height = 1.65
+    for idx, ((row, column), (label, body)) in enumerate(zip(rows, spec["blocks"])):
         left = MARGIN_X + column * (width + 0.3)
-        top = 2.55 + row * (height + 0.25)
-        panel(slide, left, top, width, height, fill="FFFFFF", line=BORDER_LIGHT)
+        top = 2.45 + row * (height + 0.25)
+        fill = "FFFFFF" if idx % 2 == 0 else "E1EEE7"
+        panel(slide, left, top, width, height, fill=fill, line=BORDER_LIGHT)
         cell = box(slide, left + 0.28, top + 0.22, width - 0.56, height - 0.4)
         para(cell, label, size=11, color=theme["label"], font=DISPLAY, bold=True,
              first=True, spacing=50, after=5)
@@ -341,10 +361,10 @@ def slide_solution(slide, spec, theme):
 
 def slide_model(slide, spec, theme):
     rows = [
-        ("Tier", "Headcount", "Price"),
-        ("Starter", "Up to 20 employees", "PKR 40,000 per month"),
-        ("Business", "Up to 50 employees", "PKR 75,000 per month"),
-        ("Enterprise", "50+ employees", "Custom, scoped after the audit"),
+        ("Tier", "Hiring & Capacity", "Price"),
+        ("Starter (Non-negotiable)", "Up to 20 staff · 3 recruitments", "PKR 40,000 per month"),
+        ("Business (Non-negotiable)", "Up to 50 staff · 5–7 recruitments", "PKR 75,000 per month"),
+        ("Custom Retainer", "3–10+ hires · Tailored scope", "PKR 40,000 – 120,000 slider"),
     ]
     table_shape = slide.shapes.add_table(
         len(rows), 3, Inches(MARGIN_X), Inches(2.4), Inches(CONTENT_W), Inches(2.0)
@@ -391,21 +411,22 @@ def slide_model(slide, spec, theme):
         para(cell, body, size=10.5, color=theme["body"], font=BODY, line=1.18)
 
 
-def slide_market(slide, spec, theme):
+def slide_diff(slide, spec, theme):
     width = (CONTENT_W - 0.3 * 3) / 4
     for index, (label, body) in enumerate(spec["blocks"]):
         left = MARGIN_X + index * (width + 0.3)
-        top = 3.5 - index * 0.26
-        panel(slide, left, top, width, 2.25, fill=None, line=BORDER_NAVY)
+        top = 3.2 - (index % 2) * 0.2
+        fill = "FFFFFF" if index % 2 == 0 else "E1EEE7"
+        panel(slide, left, top, width, 2.55, fill=fill, line=BORDER_LIGHT)
         rule(slide, left + 0.25, top + 0.28, width * 0.28, TEAL_HEX, thickness=3)
-        cell = box(slide, left + 0.25, top + 0.5, width - 0.5, 1.6)
+        cell = box(slide, left + 0.25, top + 0.5, width - 0.5, 1.8)
         para(cell, label, size=10.5, color=theme["label"], font=DISPLAY, bold=True,
              first=True, spacing=40, after=5)
         para(cell, body, size=11.5, color=theme["body"], font=BODY, line=1.2)
 
 
 def slide_go_to_market(slide, spec, theme):
-    stages = ["Free HR audit", "Gap map", "Retainer"]
+    stages = ["PKR Cost Calculator", "Case Benchmarks", "Call & 5-Day Trial"]
     gap = 0.45
     width = (CONTENT_W - gap * 2) / 3
     for index, stage in enumerate(stages):
@@ -462,10 +483,9 @@ def slide_traction(slide, spec, theme):
 
 def slide_roadmap(slide, spec, theme):
     phases = [
-        ("Phase I", ["Live site", "Free HR audit", "EmploStart", "Brand system"]),
-        ("Phase II", ["Showcase pages", "Editable documents", "Vector logo",
-                      "Client proof"]),
-        ("Phase III", ["AI automation division", "Pre-launch"]),
+        ("Phase I", ["Uncluttered 4-link sidebar", "Groq bilingual assistant", "40k–120k slider", "SVG brand kit"]),
+        ("Phase II", ["Custom AI ERPs", "Selected sitemap upgrades", "5-day trial charter", "Client proof"]),
+        ("Phase III", ["Scale beyond Karachi", "Regional SME onboarding"]),
     ]
     gap = 0.3
     width = (CONTENT_W - gap * 2) / 3
@@ -490,13 +510,12 @@ def slide_roadmap(slide, spec, theme):
 
 LAYOUTS = {
     1: slide_intro,
-    2: slide_problem,
-    3: slide_solution,
-    4: slide_model,
-    5: slide_market,
-    6: slide_go_to_market,
-    7: slide_traction,
-    8: slide_roadmap,
+    2: slide_solve,
+    3: slide_case_study,
+    4: slide_case_study,
+    5: slide_go_to_market,
+    6: slide_diff,
+    7: slide_intro,
 }
 
 
@@ -506,8 +525,8 @@ LAYOUTS = {
 
 
 def check_copy(slides: list[dict]) -> None:
-    if len(slides) != 8:
-        raise SystemExit(f"Expected 8 slides, parsed {len(slides)}")
+    if len(slides) != 7:
+        raise SystemExit(f"Expected 7 slides, parsed {len(slides)}")
     for spec in slides:
         words = len(spec["headline"].split())
         if words > 9:
@@ -528,7 +547,7 @@ def build(slides: list[dict]) -> Path:
     deck.slide_height = Inches(SLIDE_H)
     properties = deck.core_properties
     properties.title = "Emplowise pitch deck 2026"
-    properties.subject = "Eight slides for buyers and partners"
+    properties.subject = "Seven slides for founders and partners"
     properties.author = "Emplowise HR Services"
     properties.last_modified_by = "Emplowise"
     properties.comments = "Source: docs/brand-kit/PITCH_DECK.md"

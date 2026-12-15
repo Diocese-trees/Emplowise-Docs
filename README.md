@@ -71,15 +71,14 @@ checkout; pass `--main /path/to/main` to point elsewhere.
 
 ## Honesty and brand rules
 
-- Tagline: **Clarity Built on Structure**. Philosophy: Empower people.
-  Simplify work. Build momentum.
-- Navy `#081B3E`, Teal `#0D9488`, Deep Teal `#0F766E`, Aqua `#5EEAD4`,
-  Ice `#F0F9F9`, Off-White `#F7F7F7`, Slate `#1E293B`, White `#FFFFFF`.
-- Montserrat 700/800 for display, Plus Jakarta Sans 400/500/600 for body.
-- Zero neon glows, decorative gradients in body copy, or fake browser chrome.
-- No raw `[To Verify]` markers in public HTML, DOCX or PPTX bodies. Internal
-  reports under `docs/reports/` and `reports/` may carry `[CANNOT VERIFY]`
-  markers, because they are never published.
-- EmploStart is a voluntary, permanently free utility. Never claim UN
+- Philosophy: **Empower people. Simplify work. Build momentum.**
+- Palette: Obsidian `#0F1916` / `#090E0C`, True AMOLED `#000000`, Forest Emerald `#065F46`,
+  Signal Emerald `#047857`, Emerald Glow `#34D399`, Sage Mist `#EDF5F1`,
+  Paper Canvas `#FAFAF8`, Charcoal Slate `#1B2220`, Gallery White `#FFFFFF`.
+- Typography: Outfit 600/700/800 for display, Plus Jakarta Sans 400/500/600 for body.
+- Zero neon glows, decorative gradients in body copy, em dashes, exclamation marks, or fake browser chrome.
+- Zero taglines attached to Emplowise or EmploStart logo lockups.
+- No raw `[To Verify]` markers in public HTML, DOCX, PDF, or PPTX bodies.
+- EmploStart is a voluntary, permanently free local-first utility. Never claim UN
   endorsement or fabricate salaries, user counts, clients, placement rates or
   market size.

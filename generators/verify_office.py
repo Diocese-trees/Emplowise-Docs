@@ -38,7 +38,7 @@ SIZE_LIMIT = 500 * 1024
 RAW_TOKENS = ["##", "**", "|---", "`", "]("]
 FORBIDDEN_TEXT = ["[To Verify", "TODO", "[to verify"]
 
-DECK_SLIDES = 8
+DECK_SLIDES = 7
 DECK_W, DECK_H = 13.333, 7.5
 MARGIN_X, MARGIN_Y = 0.65, 0.55
 EMU_PER_INCH = 914400
@@ -165,7 +165,7 @@ def audit_deck(path: Path) -> tuple[bool, list[str], list[dict]]:
         face = slide_text(slide)
         notes = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
 
-        if f"{index:02d} / 08" not in face:
+        if f"{index:02d} / {DECK_SLIDES:02d}" not in face:
             issues.append("no counter")
         if not notes:
             issues.append("no speaker notes")
@@ -230,7 +230,7 @@ def main() -> int:
         print(f"{'slide':<8}{'shapes':>7}{'note words':>12}  verdict")
         for row in rows:
             verdict = "pass" if not row["issues"] else "FAIL: " + "; ".join(row["issues"])
-            print(f"{row['slide']:>2} / 08{row['shapes']:>9}{row['notes']:>12}  {verdict}")
+            print(f"{row['slide']:>2} / {DECK_SLIDES:02d}{row['shapes']:>9}{row['notes']:>12}  {verdict}")
         if not ok:
             failures += 1
             for problem in problems:

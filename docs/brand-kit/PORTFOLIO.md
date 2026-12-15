@@ -1,166 +1,33 @@
-# Emplowise portfolio, 2026
+# Emplowise Portfolio, 2026
 
-Proof of work that exists in the repository, described in the same language a
-buyer would use. This is not a client list. Emplowise has no published client
-case studies yet, and this document does not invent any.
+> **Verified shipped work across Emplowise and EmploStart** · *Source: `docs/brand-kit/PORTFOLIO.md`*
+>
+> Proof of work present in the live repositories and verified through automated tests and headless browser checks. No invented client logos, synthetic salaries, or unverified metrics appear here.
 
-## Evidence policy
+## Evidence Policy
 
-Four rules govern every entry below.
+Four rules govern every entry:
+1. **Repo proof or nothing:** Every listed feature cites the live route, script, or automated test suite that verifies it.
+2. **Behaviour over assertion:** Numbers count verifiable artifacts (`18` routes, `57` PHPUnit tests, `88` EmploStart tests) or cited published research studies.
+3. **Zero borrowed proof:** Testimonials and case benchmarks stay strictly scoped to verified documentation.
+4. **Clear boundaries:** Pre-launch video lessons and mobile native apps remain explicitly labeled (`LOCKED IP · SOON` / `PLANNED`).
 
-1. **Repo proof or nothing.** A shipped artifact is listed only if the code,
-   command or document that produces it is in the working tree. Each entry names
-   the file or command that proves it.
-2. **Behaviour over assertion.** Where a number appears, it is the count of items
-   in the repository (routes, tests, fixtures), not a business result.
-3. **No borrowed proof.** No client logo, testimonial, revenue figure, award or
-   market size is used. Tier 5 and tier 6 material from
-   [`BRANDING_GUIDELINES.md`](BRANDING_GUIDELINES.md) never appears as evidence.
-4. **Honest status.** Something pre-launch is labelled pre-launch. Something
-   planned is labelled planned. The AI automation division is explicitly
-   pre-launch on the public site, and it is not presented here as shipped.
+## Section A: Shipped Web Platform & Features
 
-## Section A: Verified shipped artifacts
-
-### A1. Phase I web platform
-
-**Problem.** A remote HR service with published prices needs a credible public
-surface that works on a free host, without a server bill and without inventing
-proof.
-
-**Strategy.** Build the site twice from one codebase: a Laravel application for
-the hosted environment, and a static export for GitHub Pages. Keep every public
-sentence in one config file so the two builds cannot drift.
-
-**Capabilities.**
-
-- 12 indexed sitemap routes plus the `noindex` pitch deck (13 rendered routes) and 7 legacy `301` redirects managed by `SiteController` and `config/emplowise.php`.
-- Collapsible `236px ↔ 72px` desktop sidebar (`Home`, `Services`, `Pricing`, `Team` + `Free HR Audit` CTA) with 11 outlined `.svg` vector logos, `Outfit` + `Plus Jakarta Sans`, and Vite + GSAP 3 self-hosted motion (`public/build/motion.js`).
-- A strict CSP (`enforce` mode by default) with a single hashed inline script, self-hosted fonts, and zero passive visitor tracking.
-- A four-step Free HR Audit wizard + interactive `PKR 40,000–120,000` Custom Retainer pricing slider (`public/js/pricing.js`), plus Web3Forms / mailto static fallback.
-- A compact `38px` `Ask Emplowise` assistant powered by Groq Free Tier (`GROQ_API_KEY`) with English, Urdu, and Roman Urdu translation and full local deterministic parity (`public/js/chat.js`).
-- EmploStart standalone six-module app linked from `/emplostart` plus Custom AI ERPs positioning on `/what-we-are-building`.
-
-**Repo proof.** `routes/web.php`, `resources/views/`, `public/css/`, `public/js/`, `tests/Feature/` (**57 tests, 892 assertions**), `.github/workflows/ci.yml`, `.github/workflows/publish-static.yml`, `docs/STATIC_HOSTING.md`.
-
-### A2. EmploStart: standalone, local-first career app
-
-**Problem.** Career tools that need a live API fail on a static host, and
-embedding heavy tool UI in a marketing site slows both products down.
-
-**Strategy.** Split EmploStart into its own static app repo with six local engine
-modules, a Non-AI default, and consent-gated AI, then link to it from a fast
-launcher page on the main site.
-
-**Capabilities.**
-
-- Six modules: career pivot planning, career reimagination, market assessment,
-  ATS resume analysis, interview prep, and profile building.
-- Deterministic local engines that make no network call, plus optional AI only
-  after explicit consent.
-- Engine tests in the product repo, a static Pages workflow, and a launcher that
-  discloses what runs where.
-- No account, no payment, and no advertising inside the tools.
-
-**Repo proof.** `EmploStart/js/engines/`, `EmploStart/tests/engines.test.mjs`,
-`EmploStart/.github/workflows/pages.yml`,
-`resources/views/pages/emplostart.blade.php`, `config/emplowise.php`.
-
-### A3. Free HR Audit diagnostic
-
-**Problem.** A free audit that is really a sales form wastes the buyer's time and
-produces nothing usable.
-
-**Strategy.** Ask only what the first useful conversation needs: who you are,
-how many people you have, which people problems are live, when you are
-available. Then hand it to a named lead with a gap map.
-
-**Capabilities.**
-
-- Four steps, about four minutes, inline validation tied to the offending step,
-  `aria-live` progress and `aria-busy` during submit.
-- Honeypot, throttling at 15 per minute, server-side validation mirroring the
-  client rules.
-- Reference number `EMP-YYMMDD-XXXX`, preferred date and slot echoed back, a
-  written next step.
-- Static build: Web3Forms when a key is configured, an inert form with an email
-  fallback when it is not.
-
-**Repo proof.** `app/Http/Controllers/AuditRequestController.php`,
-`resources/views/pages/audit.blade.php`, `public/js/audit.js`,
-`tests/Feature/SiteAndApiTest.php`, `app/Console/Commands/ExportStatic.php`.
-
-### A4. 2026 brand system
-
-**Problem.** The site had grown a visual language faster than it had a written
-one: gradients, extra accents and glow shadows that no document governed.
-
-**Strategy.** Write the system down, reconcile it against the live CSS, and name
-each drift instead of pretending the CSS already matched.
-
-**Capabilities.**
-
-- Twelve-swatch editorial palette (`#081B3E`, `#065F46`, `#047857`, `#FAF9F6`, `#F2EFE9`, `#E2DFD7`, `#EDF5F1`), vector SVG lockups, and `Outfit` + `Plus Jakarta Sans` self-hosted fonts.
-- Computed WCAG pairings (`7.48:1` AAA white-on-emerald primary buttons, `>= 14:1` body text contrast).
-- Eliminated legacy gradients, cyan wash drift, and glow tokens in `public/css/tokens.css` (`DESIGN.md`).
-- Seven Markdown sources and editable Office deliverables (`6` DOCX + `1` PPTX + Letters Library) verified cleanly by `verify-office.py`.
-
-**Repo proof.** `docs/brand-kit/`, `public/css/tokens.css`,
-`public/css/theme.css`, `tools/brand-kit/`, `public/downloads/`.
-
-## Section B: Repo-verified supporting systems
-
-These are engineering artifacts, not client work. They are listed because they
-are real, inspectable and relevant to how the platform is maintained.
-
-| System | What it does | Proof |
+| Artifact | Capabilities & Scope | Repo Proof |
 | --- | --- | --- |
-| Static export pipeline | Renders 13 routes, seven redirect stubs, 404, sitemap (`12` indexed URLs), robots and CSP meta | `app/Console/Commands/ExportStatic.php`, `tests/Feature/ExportStaticTest.php` |
-| CSS & Vite motion bundles | Concatenates CSS into `site.css` + builds self-hosted GSAP 3 `public/build/motion.js` | `App\Support\CssBundles`, `vite.config.js`, `resources/js/motion.js` |
-| SEO copy audit | Enforces 13 routes: title/description lengths, unique keywords, banned words, em dashes and pricing facts | `app/Console/Commands/EmplowiseSeoAudit.php` |
-| CI gate | Bundle freshness, JS syntax, SEO audit, **57 tests (892 assertions)**, Vercel config parity | `.github/workflows/ci.yml` |
-| Dual & Vercel deployment | GitHub Pages (`gh-pages`), Vercel static configuration (`vercel.json`) and private WIP mirror | `docs/REPO_TOPOLOGY.md`, `docs/VERCEL.md` |
-| Security headers | Enforced CSP with hashed inline bootstrap, UUID validation in `ChatController`, sanitized CSP logging | `app/Http/Middleware/SecurityHeaders.php`, `tests/Feature/SecurityHeadersTest.php` |
-| Groq translation assistant | Free-tier Groq API client + English/Urdu/Roman Urdu translation with deterministic offline parity | `app/Services/EmplowiseAssistant.php`, `app/Services/GroqClient.php` |
-| Office generator | Python builders generating 6 DOCX + 1 PPTX on Brand Kit 2026 tokens verified by OOXML check | `tools/brand-kit/build-docx.py`, `build-pptx.py`, `verify-office.py` |
+| **Emplowise Web Platform** (`https://emplowise.vercel.app/`) | 18 public routes (`17` sitemap + pitch deck), 10 permanent redirects, Light/Dark/AMOLED themes, `Outfit` + `Plus Jakarta Sans`, collapsible sidebar, and compact footer | `routes/web.php`, `resources/views/pages/*.blade.php`, `public/css/site.css` |
+| **4 HR Service Stacks & Cost Calculator** (`/what-we-do`, `/why-emplowise`) | Plain-language Payroll, Performance Management, Policy & Documentation, and Recruitment horizontal wide cards, detail drawer, interactive `#cost-calculation` & Custom Retainer negotiation slider (`PKR 40,000–120,000`) | `resources/views/pages/what-we-do.blade.php`, `why-emplowise.blade.php`, `public/js/pricing.js` |
+| **Roman Architectural Emplobot** (Global Widget) | Stepped `4 px` Roman cornice UI (`340 × 440 px`), `COUNSEL` & `SETTINGS` tabs, 72-node local pillar engine, English & Roman Urdu support, `2–4` line clarity cap, Primary HR Pillar selector, and optional browser-only Free Groq key | `resources/views/partials/chat.blade.php`, `public/css/chat.css`, `public/js/chat.js` |
+| **EmploStart Local Career App** (`https://emplostart.vercel.app/`) | $0 local-first PWA: 4-step skippable guided tour, quick survey, `.docx`/`.pdf`/`.csv` & LinkedIn PDF ingestion, 4-quadrant Profile Dashboard, Career Tools (`Pilot Snapshot`, 6 deterministic engines, 14-prompt compiler), `Helping Hand` Emplobot Alpha, native `Resources` reader, and `Settings` AI Router | `index.html`, `js/app-shell.js`, `js/guided-app.js`, `js/profile-ingestor.js`, `js/ai-router.js` |
+| **Leadership & Collaborator Showcase** (`/team`, `/our-partners`, `/partners-wanted`) | Corporate hierarchy map, rotatable `#10/#11/#03/#09` football player cards, and 4-pillar collaborator carousels (`Advegen`, `Arch`, `Ark Media`, target `Softiqo`) | `resources/views/pages/team.blade.php`, `our-partners.blade.php`, `partners-wanted.blade.php` |
+| **Local AI Workflows Showcase** (`/what-we-are-building`) | Five local AI-supported workflows engineered for SME operations (`Attendance Bot`, `Image Check-In Bot`, `Sales Performance Dashboard`, `Sales Tracker`, `Interview Tracker Bot`) | `resources/views/pages/what-we-are-building.blade.php` |
 
-## Section C: Client case study proof standard
+## Section B: Verification & Quality Gates
 
-No client case study appears in this portfolio because none has been cleared for
-publication. A case study will be added only when all five conditions below are
-met. This is the standard, written down so a future case study cannot be
-assembled from memory.
-
-1. **Written permission.** The client has agreed in writing to be named, and to
-   the specific numbers and quotes used.
-2. **Baseline.** The starting state is measured and dated before the engagement:
-   headcount, payroll cycle time, open people issues, documentation coverage, or
-   whichever metric the case study claims to move.
-3. **Method.** The four stages are described concretely enough that a reader can
-   see what was installed, not just that "HR was transformed".
-4. **Outcome with a source.** Any percentage or saving traces to a client record,
-   not an estimate. If the client will not share the number, the case study uses
-   a qualitative outcome in the client's own words.
-5. **Limits.** The case study states what did not change, how long the result
-   held, and what the engagement did not cover.
-
-Until then, the honest proof is the shipped platform: the code, the tests, the
-documents and the published prices. Anything else would be fiction with a logo
-attached.
-
-## Section D: Internal verification notes
-
-Stripped from the DOCX and never rendered on the site.
-
-- [To Verify: Whether any past or current client has agreed to a named case
-  study, and under what terms.]
-- [To Verify: Baseline metrics the business already records (audits per month,
-  retention, payroll cycle time) that could become tier 1 evidence.]
-- [To Verify: Permission to publish any employee-engagement figures from past HR
-  work as a company-level credential rather than a personal one.]
-- [To Verify: Whether the mirror repository can be cited publicly or must stay
-  private.]
-- [To Verify: Any partner or accelerator relationship that could be named
-  alongside the platform.]
-- [To Verify: A launch date for the AI automation division; today the public site
-  says pre-launch, and this portfolio must not imply otherwise.]
+| Suite / Tool | Scope Verified | Verified Result |
+| --- | --- | --- |
+| PHPUnit Suite (`CI`) | Routes, 301/308 redirects, static export parity, CSP headers, `VercelConfigTest`, `SiteAndApiTest`, `public/downloads/` integrity | `57 passed (1,000 assertions)` |
+| EmploStart Node Test Suite | Brand tokens, copy guardrails, `DOCX`/`PDF`/`CSV` parsers, AES-GCM vault encryption, AI PII masking, strict CSP zero inline style/script across all 5 HTML files | `88 passed (0 failed)` |
+| Multi-Viewport Playwright Audit | Android (`360×800`), WebView (`412×915`), Tablet (`768×1024`), Chrome Laptop (`1366×768`), Desktop (`1920×1080`) | `scrollWidth <= innerWidth`, `0` CSP/404 errors |
+| Office & PDF Deliverables Gate | 7 `.docx`, 1 `.pptx` (7 slides), and compiled vector `.pdf` files verified for OOXML validity, logos, fonts, and zero leaked markers | `verify_office.py` exits `0` |

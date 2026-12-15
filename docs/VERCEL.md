@@ -275,3 +275,8 @@ Option B: set `VERCEL_ENABLED` to `false`, then promote a previous deployment.
 
 Moving the domain back to GitHub Pages needs no repository change: the Pages
 workflow is independent and keeps publishing.
+
+## 2026 Live Dual-Site Production Configuration
+
+- **Emplowise (`https://emplowise.vercel.app/`):** Deployed from `vercel-static` (`Diocese-trees/Emplowise-Website-Phase-I`). Enforces `style-src 'self'`, `script-src 'self'` hash, `connect-src 'self' https://api.web3forms.com https://api.groq.com`, and **10 permanent redirects** (`/pricing`, `/services`, `/our-story`, `/partners`, `/resources`, `/career-hub`, `/student-hub`, `/ai-automation`, `/company-profile`, `/portfolio`).
+- **EmploStart (`https://emplostart.vercel.app/`):** Deployed directly from `main` (`Diocese-trees/EmploStart`). Enforces zero-inline `style-src 'self'`, strict `Permissions-Policy`, and offline Service Worker caching (`sw.js`).

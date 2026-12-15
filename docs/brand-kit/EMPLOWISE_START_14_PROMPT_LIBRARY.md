@@ -38,8 +38,8 @@ freely and the vault merges what they give.
 
 Twelve short questions, about two to three minutes, no document required. The
 answers set seven readiness dimensions and place the candidate in one of four
-bands — **Foundation**, **Developing**, **Competitive** and
-**Evidence-Backed** — rather than a fake score. Bands are chosen deliberately: a
+bands: **Foundation**, **Developing**, **Competitive** and
+**Evidence-Backed**: rather than a fake score. Bands are chosen deliberately: a
 one-decimal readiness number would imply a measurement instrument the app does
 not have, so the library reports which band the evidence supports and what would
 move it up.
@@ -55,17 +55,15 @@ that asks for the URL.
 ### Lane 3: the CV
 
 Upload a `.docx`, `.txt` or `.md` file and the local extractor recovers the text
-without a network call. PDFs have no local extractor in this build, so the repair
-path asks for the text pasted out of the document instead of pretending the
-upload worked. Either way, the parse produces a draft profile and a short set of
-delta questions — only the gaps the parser could not resolve.
+without a network call. `.pdf` (including Official LinkedIn Save-to-PDF) and `.csv` files extract deterministically inside the browser via `pdf-extract.js`, `csv-extract.js`, and `profile-ingestor.js` without any upload or scraping. Either way, the parse produces a draft profile and a short set of
+delta questions: only the gaps the parser could not resolve.
 
 ### The vault behind all three lanes
 
 Storage is local by default: the profile lives in this browser and nowhere else.
 A session-only mode for a shared or lab computer keeps the record in tab storage
 and clears any persistent copy the moment it is chosen. Field precedence is
-fixed — manual, then `cv_parse`, then `linkedin_parse`, then the test — so a
+fixed: manual, then `cv_parse`, then `linkedin_parse`, then the test: so a
 machine-read value never overwrites something the person typed by hand, and every
 import shows a parse preview before anything is written. Each prompt then carries
 a 20 KB payload ceiling so one oversized paste cannot silently truncate the rest.
@@ -88,9 +86,8 @@ banned clichés. Several prompts also carry a weak-versus-strong example so the
 model has something concrete to avoid, not just a rule.
 
 Functional rubrics beat decorative personas. The templates do not ask the model
-to roleplay a whimsical character; they assign a working discipline — hiring
-evidence analyst, compensation analyst, ATS parser auditor, offer negotiator —
-and then define the rubric it must score against, with weights where weights
+to roleplay a whimsical character; they assign a working discipline: hiring
+evidence analyst, compensation analyst, ATS parser auditor, offer negotiator: and then define the rubric it must score against, with weights where weights
 matter: evidence 40, recency 25, relevance 20, verifiability 15 in the inventory
 prompt, and 2024 to 2026 work ranked above older work.
 
@@ -136,7 +133,7 @@ Each entry states what it does, how its gate behaves, and whether it depends on
 a web fallback. "No web fallback" means the prompt is designed to finish from the
 record and the pasted material alone.
 
-### P01 — E: Build my evidence inventory
+### P01: E: Build my evidence inventory
 
 Separates claimed skills from demonstrated outcomes, weights recent work, and
 lists the proof still missing, ordered as evidence, recency, relevance and
@@ -144,7 +141,7 @@ verifiability. `ask_first`: it asks for one result you are proud of with the
 number, who could confirm it, and how the last twelve months were actually spent
 before writing anything. No web fallback.
 
-### P02 — M: Check what this role pays
+### P02: M: Check what this role pays
 
 A six-step compensation read: local and remote ranges, what drives and what
 suppresses them, a title-inflation check against your real scope, and a
@@ -154,7 +151,7 @@ prompt **does** carry the web fallback: market bands are not in the record, so i
 names what needs looking up and gives the exact query to run, writing `[CANNOT
 VERIFY]` where it cannot ground a number.
 
-### P03 — P: Decode what this job really wants
+### P03: P: Decode what this job really wants
 
 Reads a job description for the pain behind the requirements and the skill
 variants that mean the same thing in different employers' vocabulary, then maps
@@ -162,15 +159,15 @@ you into a Strong, Partial or Gap matrix. `ask_first` on two things a posting
 never says: team size and reporting line, and why the role exists now. No web
 fallback.
 
-### P04 — L: Rewrite my LinkedIn profile
+### P04: L: Rewrite my LinkedIn profile
 
 Produces a recruiter-search headline of 120 characters or fewer, an About section
 that reads as written by a person, reframed experience and a featured-proof list,
 all from verified facts. `direct_draft`: the rewrite arrives immediately and the
-two questions — the words recruiters should find you by, and plain, warm or
-formal tone — are refinements rather than a gate. No web fallback.
+two questions: the words recruiters should find you by, and plain, warm or
+formal tone: are refinements rather than a gate. No web fallback.
 
-### P05 — O: Rebuild my resume end to end
+### P05: O: Rebuild my resume end to end
 
 A five-step overhaul: job analysis, positioning, the rewrite itself, an
 eight-metric audit, and a defensibility check on every claim you would have to
@@ -178,30 +175,30 @@ stand behind in an interview. Analysis is enforced before drafting. `ask_first`
 for the current resume text, one or two pages, and anything that must survive the
 rewrite such as a certification or a gap explanation. No web fallback.
 
-### P06 — W: Turn my work into case studies
+### P06: W: Turn my work into case studies
 
 Converts projects, duties and freelance work into Problem, Context, Action,
 Verified Outcome briefs you can put in front of a hiring manager. `direct_draft`,
 with two questions held for the polish pass: which project you would happily walk
-through, and what exists to prove it — file, repo, dashboard or client note. No
+through, and what exists to prove it: file, repo, dashboard or client note. No
 web fallback.
 
-### P07 — I: Export a parser-safe resume
+### P07: I: Export a parser-safe resume
 
 Generates single-column, variant-normalised plain text or LaTeX built for parser
 accuracy, with zero commentary, greeting or filler that a human would enjoy and
 an ATS would choke on. `direct_draft`; the two questions are the output format
 (plain text or Overleaf LaTeX) and which contact line to print. No web fallback.
 
-### P08 — S: Write outreach that gets replies
+### P08: S: Write outreach that gets replies
 
 Cold emails, referral asks of 80 words or fewer, LinkedIn messages and cover
 letters written so they cannot be swapped onto another candidate.
 `direct_draft`, asking afterwards who you are writing to and what real connection
-exists — shared school, event, colleague, a specific comment on their work. No
+exists: shared school, event, colleague, a specific comment on their work. No
 web fallback.
 
-### P09 — E: Diagnose why I am not getting replies
+### P09: E: Diagnose why I am not getting replies
 
 A recruiter-style teardown of the CV, the job description and the profile that
 names parser drops, silent rejections and the exact cuts to make first.
@@ -209,7 +206,7 @@ names parser drops, silent rejections and the exact cuts to make first.
 actually stop, and any feedback genuinely received rather than imagined. No web
 fallback.
 
-### P10 — S: Practise a scored interview
+### P10: S: Practise a scored interview
 
 Behavioural questions mapped to the posting's competencies, each scored on a
 structured one-to-five rubric across situation, task, action and result, plus the
@@ -217,7 +214,7 @@ hard follow-ups a hiring manager would use to test whether your claims hold.
 `direct_draft`, then asks which stage you are preparing for and which story you
 least want to be asked about. No web fallback.
 
-### P11 — T: Plan my take-home and first 90 days
+### P11: T: Plan my take-home and first 90 days
 
 Builds a work-sample structure and a realistic *Learn* (days 1–30), *Contribute*
 (days 31–60), *Own* (days 61–90) pitch, along with the five questions to ask the
@@ -225,7 +222,7 @@ employer about the brief. It never invents internal numbers, baselines or
 headcount. `direct_draft`, asking for the brief itself, the hours expected and
 the requested format. No web fallback.
 
-### P12 — A: Negotiate the offer fairly
+### P12: A: Negotiate the offer fairly
 
 Audits total compensation rather than base salary, flags underpayment risk,
 frames your alternatives and your walk-away point, and drafts both the
@@ -234,7 +231,7 @@ allowances, leave and equity, your real alternatives, and the number below which
 you would decline are the whole negotiation. It works only from the offer details
 supplied and never invents market rates. No web fallback.
 
-### P13 — R: Check if this course is worth it
+### P13: R: Check if this course is worth it
 
 Filters courses, certifications and funding by demonstrated hiring ROI instead of
 marketing claims, with no invented deadlines, seats or placement guarantees.
@@ -243,7 +240,7 @@ borrowing, and the study hours available per week. Like P02, this prompt **does*
 carry the web fallback, because admission deadlines, fees and outcomes change and
 must be checked.
 
-### P14 — T: Plan a pivot or stress-test a venture
+### P14: T: Plan a pivot or stress-test a venture
 
 Two modes in one prompt: a transferable-skills pivot blueprint, or a venture
 stress-test that writes its assumptions and risks down instead of cheering.
@@ -253,8 +250,7 @@ web fallback.
 
 ## 6. Rules the whole library follows
 
-- **Palette.** Navy `#081B3E`, Teal `#0D9488`, Deep Teal `#0F766E`, Aqua
-  `#5EEAD4`, Ice `#F0F9F9`, Slate `#1E293B`. Same 2026 brand kit as the site and
+- **Palette.** Obsidian `#0F1916`, Forest Emerald `#065F46`, Signal Emerald `#047857`, Sage Mist `#EDF5F1`, Paper Canvas `#FAFAF8`, Charcoal Slate `#1B2220`. Same 2026 brand kit as the site and
   the rest of the Office deliverables; no neon glow, no decorative gradient in
   body copy.
 - **Banned clichés.** *results-driven*, *dynamic*, *passionate*, *hardworking*,
@@ -264,7 +260,7 @@ web fallback.
 - **Sustainability alignment is voluntary.** The library declares alignment with
   UN SDG 4 (quality education), SDG 8 (decent work and economic growth) and SDG
   10 (reduced inequalities); P02, P12, P13 and P14 also carry SDG 10 because they
-  touch pay and access. This is voluntary alignment only — no UN endorsement,
+  touch pay and access. This is voluntary alignment only: no UN endorsement,
   certification or partnership is claimed or implied.
 - **Fair Jobs and Fair Wages Pledge.** The negotiation and market-value prompts
   exist to move pay conversations toward published, defensible ranges, consistent

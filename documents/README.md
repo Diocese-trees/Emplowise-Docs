@@ -12,6 +12,7 @@
 | Emplowise-Brand-Kit-2026 | [Emplowise-Brand-Kit-2026.docx](docx/Emplowise-Brand-Kit-2026.docx) | [Emplowise-Brand-Kit-2026.pdf](pdf/Emplowise-Brand-Kit-2026.pdf) |
 | Emplowise-Branding-Guidelines-2026 | [Emplowise-Branding-Guidelines-2026.docx](docx/Emplowise-Branding-Guidelines-2026.docx) | [Emplowise-Branding-Guidelines-2026.pdf](pdf/Emplowise-Branding-Guidelines-2026.pdf) |
 | Emplowise-Company-Profile-2026 | [Emplowise-Company-Profile-2026.docx](docx/Emplowise-Company-Profile-2026.docx) | [Emplowise-Company-Profile-2026.pdf](pdf/Emplowise-Company-Profile-2026.pdf) |
+| Emplowise-Content-Pillars-And-Strategy | [Emplowise-Content-Pillars-And-Strategy.docx](docx/Emplowise-Content-Pillars-And-Strategy.docx) | [Emplowise-Content-Pillars-And-Strategy.pdf](pdf/Emplowise-Content-Pillars-And-Strategy.pdf) |
 | Emplowise-Groq-Assistant-Plan | [Emplowise-Groq-Assistant-Plan.docx](docx/Emplowise-Groq-Assistant-Plan.docx) | [Emplowise-Groq-Assistant-Plan.pdf](pdf/Emplowise-Groq-Assistant-Plan.pdf) |
 | Emplowise-Pitch-Deck-2026 | [Emplowise-Pitch-Deck-2026.docx](docx/Emplowise-Pitch-Deck-2026.docx) | [Emplowise-Pitch-Deck-2026.pdf](pdf/Emplowise-Pitch-Deck-2026.pdf) |
 | Emplowise-Playbook-Upgrade-Guide | [Emplowise-Playbook-Upgrade-Guide.docx](docx/Emplowise-Playbook-Upgrade-Guide.docx) | [Emplowise-Playbook-Upgrade-Guide.pdf](pdf/Emplowise-Playbook-Upgrade-Guide.pdf) |

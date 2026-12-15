@@ -1,6 +1,6 @@
 # Emplowise Deterministic SLM Bot — Deep Audit, Dice Logic Strategy & Future Roadmap
 
-> **Context:** External LLM API (`GROQ_API_KEY`) is not yet attached in production/static hosting. This blueprint upgrades the uploaded `Emplowise Deterministic Bot Architecture` + 62-row `emplowise-bot-master-dataset.csv` using Emplowise's **3 Content Pillars**, **Advegen-Aligned Copywriting Playbook**, and a **Sørensen-Dice Similarity Hybrid Engine** so the `Ask Emplowise` widget behaves like a sharp, domain-specific Small Language Model (SLM) at `$0` API cost.
+> **Context:** This blueprint documents the **Emplobot** deterministic Sorensen-Dice pillar engine + `emplowise-bot-master-dataset.csv` using Emplowise's **4 HR Content Pillars** (`Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`), strict editorial copy laws, and optional browser-only Groq Free API integration.
 
 ---
 
@@ -15,10 +15,10 @@
 | Severity | Finding in Uploaded Files | Fix Applied in Upgraded Build |
 | :--- | :--- | :--- |
 | **Critical** | **Conflicting USD pricing & pilot offer**: `FAQ_TIERS`, `FAQ_PEPM_TRAP`, and `FAQ_PILOT_START` quote `$1,000–$4,500/mo` and `"2-4 week paid pilot"`, directly contradicting Emplowise's live published retainers (`Starter PKR 40,000` + 3 recruitments, `Business PKR 75,000` + 5–7 recruitments, `Custom PKR 40,000–120,000` slider) and the **1 Meeting + Free HR Audit → Optional 5-Day Trial (hard stop Day 5)** funnel. | Rewrote pricing, pilot, and SLA nodes around **PKR 40k / PKR 75k / PKR 40k–120k**, fixed recruitment quotas, and the **5-Day Written Trial Charter**. Retained global USD salary math (`$127k–$200k US HR manager`) strictly as comparative context. |
-| **High** | **12+ Unfilled `[AGENT_FILL...]` Placeholders**: Routes like `/for-ceos`, `/services/ai-erp`, `/team`, founder bios, and support email were placeholders. | Resolved **every** placeholder to real live routes (`/`, `/what-we-do`, `/why-emplowise`, `/what-we-are-building`, `/what-we-are`, `/emplostart`, `/docs`, `/faq`, `/contact`, `/free-hr-audit`), real squad (`#10 Abdul Hadi`, `#07 Muhammad Farooq`, `#08 Umama Jamal`, `#01 Muhammad Ali`), and `hello@emplowise.com` (`Karachi, Pakistan`). |
+| **High** | **12+ Unfilled `[AGENT_FILL...]` Placeholders**: Routes like `/for-ceos`, `/services/ai-erp`, `/team`, founder bios, and support email were placeholders. | Resolved **every** placeholder to real live routes (`/`, `/what-we-do`, `/why-emplowise`, `/what-we-are-building`, `/what-we-are`, `/team`, `/emplostart`, `/docs`, `/faq`, `/contact`, `/free-hr-audit`), real squad (`#10 Abdul Hadi`, `#11 Muhammad Farooq`, `#03 Umama Jamal`, `#09 Muhammad Ali`), and `hello@emplowise.com` (`Karachi, Pakistan`). |
 | **High** | **Missing Fuzzy / SLM Language Handling**: Exact substring/boundary regex fails on natural typos (`recrutment`, `attendnce`, `frational`, `karach`, `erps`) and short natural phrasing. | Added **Sørensen-Dice Bigram Similarity** (`0.0–1.0`) combined with weighted exact/phrase keywords, Roman Urdu/Urdu normalization, negative-keyword exclusions, and persona/pillar context boosting. |
 | **Medium** | **Third-Party Software Overreach & Tone Drift**: Uploaded ERP nodes pitched external vendors (`Inovexa`, `Softr`, `PayPeople`) as Emplowise's own product and framed `ROUTE_EMP_MENU` around an unshipped employee payslip login. | Reframed AI/ERP nodes to **Emplowise's Affordable Custom AI ERPs (`/what-we-are-building`)** and market research benchmarks (`Karachi AI Garage`, `Pakistan IT Exports`). Redirected candidate/employee queries transparently to **EmploStart (`/emplostart`)** and client policy context without inventing software logins. |
-| **Medium** | **Banned Words & Long Answer Walls**: Contained `"synergy"` citations and 60-word paragraphs that overflow mobile chat bubbles. | Applied the **Copywriting Playbook** (*Three-Beat Rhythm + Layman-First English + max 3–4 short lines + banned word removal*) and updated internal links to match the tabbed Services & Pricing Logic site structure. |
+| **Medium** | **Banned Words & Long Answer Walls**: Contained `"synergy"` citations and 60-word paragraphs that overflow mobile chat bubbles. | Enforced `enforceCopyLaws()` (`2–4` short lines max, zero em dashes, zero exclamation marks, zero banned words) and clickable inline route links. |
 
 ---
 
@@ -75,5 +75,12 @@ Right now the upgraded CSV (`docs/bot/emplowise-bot-master-dataset.csv`) holds *
 In response to UX feedback (*text-heavy bubbles, too many buttons, boxed page pills instead of inline links*):
 - **Removed Dual Button Overload**: Removed the secondary `#chat-quick` bar from `chat.blade.php`; compacted header actions and follow-up suggestions into ultra-small `21–22px` micro controls (`max 2–3` chips).
 - **Query Processing Engine (`processQuery` in `public/js/chat.js`)**: Replaced static prefix/hook walls with live entity extraction (headcount numbers, monthly hire counts, all 4 HR pillars `Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`, Pitch Deck, Cost Calculator, Case Studies, EmploStart, zero-data privacy) synthesizing concise `<= 34`-word corporate answers under a crisp `"Processing query..."` indicator.
-- **Inline Links in Text (Zero Link Boxes)**: Eliminated `.msg-site-link` bordered pills; `[Label](/route)` markdown-links render seamlessly inline within reply sentences (`<a class="chat-inline-link">`).
+- **Inline Links in Text (Zero Link Boxes)**: Eliminated `.msg-site-link` bordered pills; `[Label]` markdown-links to internal routes render inline within reply sentences (`<a class="chat-inline-link">`).
 - **Automated JS QA Harness (`tests/js/emplobot_qa.mjs`)**: Verifies 24+ natural, typo/Dice, numeric headcount, Roman Urdu, privacy, and fail-safe queries while preserving 100% Laravel API & `SiteAndApiTest` KB parity.
+
+---
+
+## 6. 2026 Roman Architecture, Copy Laws & Dedicated Settings Update
+- **Roman Cornice Architecture:** `Emplobot` renders inside a compact `340 × 440 px` (clamped on mobile) stepped `4 px` container with a `#090E0C` Obsidian header, `2 px` `#065F46` border, fluted side pilasters, and a hexagonal emblem launcher (`Ask Emplobot`) that elevates cleanly above mobile cookie banners.
+- **COUNSEL & SETTINGS Tabs:** Users switch seamlessly between `COUNSEL` (concise `2–4` line structured answers with inline clickable links) and `SETTINGS` (AI Intelligence toggle as a first-class feature, Primary HR Pillar Focus selector across `Payroll`, `Performance Management`, `Policy & Documentation`, `Recruitment`, reply clarity line cap, and browser-only `sessionStorage` Groq Free API key controls).
+- **Strict Copy Law & Pillar Fallback:** All AI and deterministic replies pass through `enforceCopyLaws()` (removing em dashes, exclamation marks, and banned buzzwords) and fall back to clarifying Content Pillar diagnostic questions when a query sits outside local dataset nodes.

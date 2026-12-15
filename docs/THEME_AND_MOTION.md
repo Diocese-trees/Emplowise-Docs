@@ -24,8 +24,7 @@ the attribute is set before the stylesheet is parsed, there is no light flash on
 first paint, and the CSP hash is computed from the same constant the exporter
 and the middleware emit, so the tag and the policy cannot drift.
 
-The meta `theme-color` is updated to `#081B3E` (light) or `#050F26` (dark,
-Midnight Navy).
+The meta `theme-color` updates to `#FAFAF8` (Paper Canvas light), `#090E0C` (Obsidian dark), or `#000000` (True AMOLED black, `data-amoled="1"`), pairing with Forest Emerald `#065F46`, Signal Emerald `#047857`, and Emerald Glow `#34D399`. Across mobile Android (`360×800`), WebView (`412×915`), Tablet (`768×1024`), Laptop (`1366×768`), and Desktop (`1920×1080`), CSS clamps `.partner-card-clean`, wraps `/docs/` items, and elevates `#chat-launcher` above mobile cookie banners without JavaScript overhead.
 
 `theme.js` also:
 

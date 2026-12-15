@@ -1,64 +1,59 @@
 {
   "$comment": "Canonical Emplowise Brand Kit 2026. The CSS in tokens.css is the runtime source; this JSON is the machine-readable mirror for docs, generators, and sync checks. Keep the two in lockstep.",
   "version": "2026",
-  "tagline": "Clarity Built on Structure",
+  "tagline": "Empower people. Simplify work. Build momentum.",
   "philosophy": "Empower people. Simplify work. Build momentum.",
   "color": {
     "core": {
-      "navy": "#081B3E",
-      "teal": "#0D9488",
-      "tealDeep": "#0F766E",
-      "aqua": "#5EEAD4",
-      "ice": "#F0F9F9",
-      "offWhite": "#F7F7F7",
-      "slate": "#16233C",
-      "_slateSpecSwatch": "#1E293B",
-      "white": "#FFFFFF"
+      "obsidian": "#0F1916",
+      "obsidianDeep": "#070D0B",
+      "forestEmerald": "#065F46",
+      "signalEmerald": "#047857",
+      "sageMist": "#EDF5F1",
+      "coolMist": "#F2F5F3",
+      "paperCanvas": "#FAFAF8",
+      "galleryWhite": "#FFFFFF",
+      "charcoalSlate": "#1B2220"
     },
     "supporting": {
-      "navy900": "#050F26",
-      "navy800": "#0B2450",
-      "navy700": "#123061",
-      "navy600": "#1B3F7A",
-      "teal600": "#0B8276",
-      "cyan": "#22D3EE",
-      "cyanDeep": "#0891B2",
-      "indigo": "#4F46E5",
-      "violet": "#7C3AED",
-      "magenta": "#D946EF",
-      "amber": "#F59E0B",
-      "amberDeep": "#92400E",
-      "rose": "#E11D48"
+      "obsidian800": "#162420",
+      "obsidian700": "#1D2F2A",
+      "obsidian600": "#253B35",
+      "emeraldGlow": "#34D399",
+      "mint": "#A7F3D0",
+      "amoled": "#000000",
+      "amber": "#92400E",
+      "rose": "#991B1B"
     },
     "semantic": {
-      "success": "#10B981",
-      "warning": "#F59E0B",
-      "danger": "#E11D48",
-      "info": "#0EA5E9"
+      "success": "#047857",
+      "warning": "#92400E",
+      "danger": "#991B1B",
+      "info": "#065F46"
     },
     "neutral": {
-      "slate700": "#334155",
-      "slate600": "#475569",
-      "slate500": "#54637A",
-      "slate400": "#94A3B8",
-      "slate300": "#CBD5E1",
-      "line": "#E4EAF1",
-      "lineStrong": "#CBD5E1",
-      "sand": "#F8F4EE",
-      "sandLine": "#E8DFD2"
+      "slate700": "#1B2220",
+      "slate600": "#4C5753",
+      "slate500": "#55615C",
+      "slate400": "#6B7772",
+      "slate300": "#CFD6D3",
+      "line": "#DFE4E1",
+      "lineStrong": "#C8D0CC",
+      "sand": "#F2F4F2",
+      "sandLine": "#DFE4E1"
     },
     "surface": {
-      "canvas": "#F4F9FB",
+      "canvas": "#FAFAF8",
       "card": "#FFFFFF",
       "elevated": "#FFFFFF",
-      "inkPrimary": "#081B3E",
-      "inkMuted": "#54637A"
+      "inkPrimary": "#0F1916",
+      "inkMuted": "#4C5753"
     }
   },
   "type": {
     "display": {
-      "family": "Montserrat",
-      "weights": [700, 800],
+      "family": "Outfit",
+      "weights": [600, 700, 800],
       "fallback": ["Helvetica Neue", "Arial", "sans-serif"]
     },
     "body": {
@@ -104,8 +99,8 @@
   },
   "rules": [
     "Zero neon glows, decorative gradients in body copy, or fake browser chrome.",
-    "Flat surfaces with soft navy shadows; teal-to-aqua gradients reserved for emphasis.",
-    "No raw [To Verify] markers in public HTML, DOCX, or PPTX bodies.",
-    "Montserrat for display headings, Plus Jakarta Sans for body."
+    "Flat tonal surfaces across Light (#FAFAF8), Obsidian Dark (#090E0C), and True AMOLED (#000000).",
+    "No raw [To Verify] markers, em dashes, exclamation marks, or banned buzzwords in public HTML, DOCX, PDF, or PPTX bodies.",
+    "Outfit for display headings, Plus Jakarta Sans for body."
   ]
 }

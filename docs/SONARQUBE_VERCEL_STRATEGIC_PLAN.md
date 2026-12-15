@@ -24,7 +24,7 @@ If you are not a full-time developer, here is what each language and file type i
 
 ## 2. SonarQube Code Quality, Security & Maintainability Plan
 
-> **Note:** `sonarqube-cli` and the SonarQube MCP server are not yet connected on this local machine. A ready-to-use [`sonar-project.properties`](../sonar-project.properties) file has been added at the repository root so you can connect SonarQube Cloud or SonarQube Server immediately.
+> **Note:** `sonarqube-cli` and the SonarQube MCP server are not yet connected on this local machine. A ready-to-use `sonar-project.properties` file has been added at the main site repository root so you can connect SonarQube Cloud or SonarQube Server immediately.
 
 ### A. Static Inspection Findings (SonarQube Categories)
 
@@ -39,7 +39,7 @@ If you are not a full-time developer, here is what each language and file type i
 ### B. How to Connect SonarQube Cloud (3 Steps)
 1. Sign in to [SonarQube Cloud](https://sonarcloud.io) with your GitHub account and import `Diocese-trees/Emplowise-Website-Phase-I`.
 2. Add `SONAR_TOKEN` to GitHub **Settings → Secrets and variables → Actions**.
-3. Add the official `SonarSource/sonarqube-scan-action` step to `.github/workflows/ci.yml` — it will automatically read `sonar-project.properties`.
+3. Add the official `SonarSource/sonarqube-scan-action` step to `.github/workflows/ci.yml`: it will automatically read `sonar-project.properties`.
 
 ---
 
@@ -54,7 +54,7 @@ Removed ~1.1 MB of stale, unreferenced files from the repository:
 
 ## 4. Vercel Deployment Plan (`vercel-plugin`)
 
-Emplowise is already pre-configured for **Vercel** via [`vercel.json`](../vercel.json) and [`.github/workflows/deploy-vercel.yml`](../.github/workflows/deploy-vercel.yml). Because Vercel serves static/Edge assets fastest and does not run PHP-FPM natively without a custom runtime, the cleanest production architecture is **Static Export on GitHub Actions → Vercel**.
+Emplowise is pre-configured for **Vercel** via `vercel.json` and `.github/workflows/deploy-vercel.yml`. Because Vercel serves static/Edge assets fastest and does not run PHP-FPM natively without a custom runtime, the cleanest production architecture is **Static Export on GitHub Actions to Vercel**.
 
 ### Step-by-Step Deployment Checklist
 1. **Create / Link the Vercel Project**:

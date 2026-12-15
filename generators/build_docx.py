@@ -29,20 +29,20 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS_MD = ROOT / "docs" / "brand-kit"
 PUBLIC = ROOT / "exports"
 
-NAVY = RGBColor(0x08, 0x1B, 0x3E)
-TEAL = RGBColor(0x0D, 0x94, 0x88)
-DEEP_TEAL = RGBColor(0x0F, 0x76, 0x6E)
-SLATE = RGBColor(0x1E, 0x29, 0x3B)
+NAVY = RGBColor(0x0F, 0x19, 0x16)
+TEAL = RGBColor(0x04, 0x78, 0x57)
+DEEP_TEAL = RGBColor(0x06, 0x5F, 0x46)
+SLATE = RGBColor(0x1B, 0x22, 0x20)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-GREY = RGBColor(0x54, 0x63, 0x7A)
+GREY = RGBColor(0x4C, 0x57, 0x53)
 
-NAVY_HEX = "081B3E"
-TEAL_HEX = "0D9488"
-ICE_HEX = "F0F9F9"
-OFFWHITE_HEX = "F7F7F7"
-BORDER_HEX = "E4EAF1"
+NAVY_HEX = "0F1916"
+TEAL_HEX = "065F46"
+ICE_HEX = "EDF5F1"
+OFFWHITE_HEX = "FAFAF8"
+BORDER_HEX = "DFE4E1"
 
-DISPLAY = "Montserrat"
+DISPLAY = "Outfit"
 BODY = "Plus Jakarta Sans"
 
 # (source markdown, output file, cover title, cover subtitle)
